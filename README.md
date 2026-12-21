@@ -1,21 +1,19 @@
 # Sas It Technology — Website Redesign (Next.js 16)
 
-Complete redesign of **https://sasittechnology.com/** (Sas It Technology, Sector 63, Noida) built with **Next.js 16**, **App Router**, **TypeScript**, **Tailwind CSS v4**, **shadcn/ui (Radix primitives)**, **Motion**, **Lucide icons**, **Zod**, **Resend**, **MDX**, and **Vercel Analytics**.
+Complete redesign of **https://sasittechnology.com/** (Sas It Technology, Sector 63, Noida) built with **Next.js 16**, **App Router**, **TypeScript**, **Tailwind CSS v4**, **shadcn/ui (Radix primitives)**, **Motion**, **Lucide icons**, **Zod**, **MDX**, and **Vercel Analytics**.
 
-> **Status:** Complete full-site build — Home, About, Work (+ 4 case studies), Services (+ all 27 dynamic service pages), Blog (+ 3 MDX guides), Contact, Privacy, Terms, 404, dynamic OG images per route, `sitemap.ts`, `robots.ts`, JSON-LD schemas, `/api/contact` lead form, and permanent 308 redirects for all legacy `.php`/`.html` URLs.
+> **Zero API keys required:** The site has **no `/api` routes** and **no required environment variables**. The lead form validates inputs client-side with Zod + honeypot, then opens a pre-filled email to `sasittechnology@gmail.com` or sends directly via WhatsApp (`+91 8168207399`).
 
-## Environment Variables
+## Included Pages
 
-Copy `.env.example` to `.env.local` (for local testing) and add the same variables in your hosting dashboard:
-
-```bash
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxx
-CONTACT_TO=sasittechnology@gmail.com
-CONTACT_FROM="Sas It Technology Website <onboarding@resend.dev>"
-NEXT_PUBLIC_SITE_URL=https://sasittechnology.com
-```
-
-For production email delivery, verify a domain you own in Resend and set `CONTACT_FROM` to an address on that domain (for example `leads@sasittechnology.com`).
+- `/` — Home (Hero with **Illustrative** dashboard, client logos, services bento + all 27 tabs, portfolio filter, 4-step process, why us, testimonials `[CONFIRM]`, FAQ, lead form + Sector 63 Noida map)
+- `/about` — Company overview, mission/vision/value, legacy timeline `[CONFIRM]`
+- `/services` — Directory of all 27 services (9 Marketing, 9 Development, 9 Design)
+- `/services/[slug]` — 27 statically generated service pages from `src/data/services.ts`
+- `/work` & `/work/[slug]` — Portfolio + 4 real case studies (`mysanjivni`, `prakritik-bharat`, `heartkind-care-foundation`, `growtek-media`)
+- `/blog` & `/blog/[slug]` — 3 original MDX guides (`@next/mdx`)
+- `/contact` — Lead form, direct contacts, Sector 63 Noida map, and FAQ
+- `/privacy`, `/terms`, and custom `404`
 
 ## Local Development
 
@@ -33,13 +31,13 @@ npm run build
 npm run start
 ```
 
-## Deploy to Vercel
+## Deploy to Vercel (GitHub Import — Zero Env Setup)
 
-1. Push this repository to GitHub, GitLab, or Bitbucket.
+1. Push/keep this repository on GitHub (`SujithClasher/sas-technology`).
 2. Import the repository into **Vercel** (framework preset: **Next.js**).
-3. Add the environment variables from `.env.example` under **Project Settings → Environment Variables**.
-4. Deploy and confirm `https://sasittechnology.com` points to Vercel DNS.
-5. Verify in **Google Search Console** (verification meta tag `DGToYvnv5BpS8FLv3TWMAOHeplWzUlS8leg1NdQfqFI` is preserved in `src/app/layout.tsx`) and submit `https://sasittechnology.com/sitemap.xml`.
+3. Click **Deploy** — no API keys or secret environment variables are required. (Optionally set `NEXT_PUBLIC_SITE_URL=https://sasittechnology.com`.)
+4. Connect `sasittechnology.com` in Vercel Domains.
+5. Verify in **Google Search Console** (meta tag `DGToYvnv5BpS8FLv3TWMAOHeplWzUlS8leg1NdQfqFI` is preserved in `src/app/layout.tsx`) and submit `https://sasittechnology.com/sitemap.xml`.
 6. Spot-check permanent 308 redirects for legacy `.php`/`.html` URLs (including `/contant-marketing.php`, `/google-ads-managent.php`, `/megento-development.php`, and `/ui/ux-design.php`).
 
 ## Items Flagged `[CONFIRM]` Before Launch

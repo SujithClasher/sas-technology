@@ -29,14 +29,14 @@ export default function PrivacyPage() {
               1. Information You Share With Us
             </h2>
             <p className="mt-3">
-              When you submit the inquiry form on our website, we collect your name, phone number, email address, selected service, and project message solely to respond to your request. Submissions are delivered to{" "}
+              When you fill out the inquiry form on our website, your details stay in your browser and open directly inside your email app (addressed to{" "}
               <a
                 href={`mailto:${SITE.email}`}
                 className="font-semibold text-[#4F2FDA] underline underline-offset-4"
               >
                 {SITE.email}
-              </a>{" "}
-              via our transactional email provider (Resend).
+              </a>
+              ) or WhatsApp so you choose when to send them. We do not store form submissions in a third-party website database.
             </p>
           </div>
 
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
               2. Spam Prevention &amp; Validation
             </h2>
             <p className="mt-3">
-              Our lead form uses server-side input validation and a hidden honeypot field to block automated spam submissions without requiring intrusive CAPTCHAs.
+              Our inquiry form validates inputs locally and includes a hidden honeypot field to deter automated spam without requiring intrusive CAPTCHAs.
             </p>
           </div>
 

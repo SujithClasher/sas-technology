@@ -4,9 +4,10 @@ import { useState, type FormEvent } from "react";
 import {
   AlertTriangle,
   ArrowRight,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
-  Loader2,
   Mail,
   MapPin,
   MessageCircle,
@@ -17,11 +18,11 @@ import { Input, Label, Textarea } from "@/components/ui/form-controls";
 import { Reveal } from "@/components/motion/reveal";
 import { getServicesByGroup, SERVICE_GROUPS } from "@/data/services";
 import { getTelUrl, getWhatsAppUrl, SITE } from "@/data/site";
-import { leadSchema } from "@/lib/validation";
+import { leadSchema, type LeadFormInput } from "@/lib/validation";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "success" | "error";
 
-const INITIAL_VALUES = {
+const INITIAL_VALUES: LeadFormInput = {
   name: "",
   phone: "",
   email: "",
@@ -30,20 +31,50 @@ const INITIAL_VALUES = {
   website: "",
 };
 
+function formatInquiryText(data: LeadFormInput) {
+  return [
+    SITE.whatsappMessage,
+    "",
+    `Name: ${data.name}`,
+    `Phone: ${data.phone}`,
+    `Email: ${data.email}`,
+    `Service: ${data.service}`,
+    "",
+    `Project Details:`,
+    data.message,
+  ].join("\n");
+}
+
+function buildMailtoUrl(data: LeadFormInput) {
+  const subject = encodeURIComponent(`New Website Inquiry — ${data.service} (${data.name})`);
+  const body = encodeURIComponent(formatInquiryText(data));
+  return `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+}
+
 export function LeadFormSection() {
-  const [values, setValues] = useState(INITIAL_VALUES);
+  const [values, setValues] = useState<LeadFormInput>(INITIAL_VALUES);
+  const [submitted, setSubmitted] = useState<LeadFormInput | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const marketingServices = getServicesByGroup("marketing");
   const devServices = getServicesByGroup("development");
   const designServices = getServicesByGroup("design");
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setFieldErrors({});
     setFeedback("");
+
+    // Honeypot check — silently ignore automated submissions
+    if (values.website && values.website.trim().length > 0) {
+      setSubmitted(values);
+      setStatus("success");
+      setFeedback("Thank you. Your inquiry has been prepared.");
+      return;
+    }
 
     const parsed = leadSchema.safeParse(values);
     if (!parsed.success) {
@@ -58,38 +89,25 @@ export function LeadFormSection() {
       return;
     }
 
-    setStatus("submitting");
+    setSubmitted(parsed.data);
+    setStatus("success");
+    setFeedback(
+      `Your inquiry is ready! Your email app should open addressed to ${SITE.email} — or send it directly on WhatsApp below.`
+    );
+
+    // Trigger client-side email draft (zero API / server needed)
+    const mailtoUrl = buildMailtoUrl(parsed.data);
+    window.location.href = mailtoUrl;
+  }
+
+  async function handleCopy() {
+    if (!submitted) return;
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
-      const data = (await res.json().catch(() => null)) as
-        | { ok?: boolean; message?: string; fieldErrors?: Record<string, string> }
-        | null;
-
-      if (!res.ok || !data?.ok) {
-        if (data?.fieldErrors) setFieldErrors(data.fieldErrors);
-        setStatus("error");
-        setFeedback(
-          data?.message ||
-            `We could not submit right now. Please call or WhatsApp ${SITE.phoneDisplay}.`
-        );
-        return;
-      }
-
-      setStatus("success");
-      setFeedback(
-        data.message ||
-          "Thank you! Our team has received your inquiry and will reply soon."
-      );
-      setValues(INITIAL_VALUES);
+      await navigator.clipboard.writeText(formatInquiryText(submitted));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setStatus("error");
-      setFeedback(
-        `Network error while sending. Please reach us directly at ${SITE.phoneDisplay} or ${SITE.email}.`
-      );
+      setCopied(false);
     }
   }
 
@@ -110,7 +128,7 @@ export function LeadFormSection() {
                 Tell us what you want to grow or rebuild.
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-[#4B5568]">
-                Every inquiry goes straight to{" "}
+                Every inquiry opens straight to{" "}
                 <a
                   href={`mailto:${SITE.email}`}
                   className="font-semibold text-[#4F2FDA] underline underline-offset-4 hover:text-[#FF6B2C]"
@@ -215,38 +233,60 @@ export function LeadFormSection() {
           {/* Right Lead Form Card */}
           <Reveal delay={0.08} className="lg:col-span-7">
             <div className="rounded-[24px] border border-[#E4E7F0] bg-[#F7F8FA] p-6 shadow-[0_24px_60px_-34px_rgba(7,15,36,0.22)] sm:p-9 lg:p-10">
-              {status === "success" ? (
+              {status === "success" && submitted ? (
                 <div className="flex min-h-[420px] flex-col items-center justify-center rounded-[18px] border border-emerald-200 bg-white px-6 py-12 text-center">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                     <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                   </span>
                   <h3 className="mt-5 font-heading text-2xl font-bold text-[#0B102D]">
-                    Inquiry sent successfully
+                    Inquiry ready to send
                   </h3>
                   <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-[#4B5568]">
                     {feedback}
                   </p>
                   <div className="mt-7 flex flex-wrap justify-center gap-3">
-                    <Button
-                      type="button"
-                      variant="outlineLight"
-                      onClick={() => {
-                        setStatus("idle");
-                        setFeedback("");
-                      }}
-                    >
-                      Send another message
-                    </Button>
-                    <Button asChild variant="cta">
+                    <Button asChild variant="cta" size="lg">
                       <a
-                        href={getWhatsAppUrl()}
+                        href={getWhatsAppUrl(formatInquiryText(submitted))}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Continue on WhatsApp
+                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        Send via WhatsApp
                       </a>
                     </Button>
+                    <Button asChild variant="outlineLight" size="lg">
+                      <a href={buildMailtoUrl(submitted)}>
+                        <Mail className="h-4 w-4" aria-hidden="true" />
+                        Open Email App
+                      </a>
+                    </Button>
+                    <Button type="button" variant="outlineLight" size="lg" onClick={handleCopy}>
+                      {copied ? (
+                        <>
+                          <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4" aria-hidden="true" />
+                          Copy Details
+                        </>
+                      )}
+                    </Button>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStatus("idle");
+                      setFeedback("");
+                      setSubmitted(null);
+                      setValues(INITIAL_VALUES);
+                    }}
+                    className="mt-6 text-[13px] font-semibold text-[#4F2FDA] underline underline-offset-4 hover:text-[#C2410C] cursor-pointer"
+                  >
+                    Start a new inquiry
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -255,7 +295,7 @@ export function LeadFormSection() {
                       Request a free project consultation
                     </h3>
                     <p className="mt-1.5 text-[14px] text-[#525B6F]">
-                      Share your goals below and we will follow up with scope thoughts and next steps.
+                      Fill in your details—your inquiry opens ready to send via email or WhatsApp.
                     </p>
                   </div>
 
@@ -434,23 +474,13 @@ export function LeadFormSection() {
                       type="submit"
                       variant="cta"
                       size="xl"
-                      disabled={status === "submitting"}
                       className="sm:min-w-[220px]"
                     >
-                      {status === "submitting" ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                          Sending Inquiry...
-                        </>
-                      ) : (
-                        <>
-                          Send Inquiry
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </>
-                      )}
+                      Send Inquiry
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Button>
                     <p className="text-[12px] text-[#525B6F]">
-                      Zero spam. Sent directly to {SITE.email}.
+                      Opens email to {SITE.email} or WhatsApp.
                     </p>
                   </div>
                 </form>
