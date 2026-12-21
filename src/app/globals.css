@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand Palette derived from Sasitlogo.svg + design direction */
+  --color-navy-950: #070F24;
+  --color-navy-900: #0B102D;
+  --color-navy-800: #101A38;
+  --color-navy-700: #1A274D;
+
+  --color-brand-violet: #4F2FDA;
+  --color-brand-violet-hover: #4224C4;
+  --color-accent-violet: #6D5EF8;
+  --color-accent-violet-soft: #9A8FFF;
+
+  --color-brand-orange: #FF6B2C;
+  --color-brand-orange-hover: #FF5812;
+  --color-brand-orange-ink: #C2410C;
+
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F7F8FA;
+  --color-border-light: #E4E7F0;
+  --color-ink: #0B102D;
+  --color-ink-muted: #4B5568;
+
+  /* shadcn/ui compatible semantic tokens */
+  --color-background: #FFFFFF;
+  --color-foreground: #0B102D;
+  --color-primary: #4F2FDA;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #F7F8FA;
+  --color-secondary-foreground: #0B102D;
+  --color-muted: #F1F3F9;
+  --color-muted-foreground: #4B5568;
+  --color-accent: #EEF0FF;
+  --color-accent-foreground: #0B102D;
+  --color-border: #E4E7F0;
+  --color-ring: #6D5EF8;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #0B102D;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Subtle engineering grid pattern for dark hero & CTA */
+.bg-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 16, 45, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 16, 45, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Animated mesh gradient orbs for dark hero */
+@keyframes float-orb-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+  }
+}
+
+@keyframes float-orb-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1.06);
+  }
+}
+
+.animate-orb-a {
+  animation: float-orb-a 16s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: float-orb-b 20s ease-in-out infinite;
+}
+
+/* Smooth focus rings for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #6D5EF8;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orb-a,
+  .animate-orb-b {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Selection highlight */
+::selection {
+  background-color: rgba(109, 94, 248, 0.22);
+  color: #0B102D;
+}
