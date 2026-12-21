@@ -2,7 +2,7 @@
 
 Complete redesign of **https://sasittechnology.com/** (Sas It Technology, Sector 63, Noida) built with **Next.js 16**, **App Router**, **TypeScript**, **Tailwind CSS v4**, **shadcn/ui (Radix primitives)**, **Motion**, **Lucide icons**, **Zod**, **Resend**, **MDX**, and **Vercel Analytics**.
 
-> **Milestone status:** Home page (`/`) delivered first for design approval, including header/mega menu, mobile drawer, all 27 services in `src/data/services.ts`, portfolio mockups, lead form API (`/api/contact`), SEO metadata, dynamic OG image, `sitemap.ts`, `robots.ts`, and permanent legacy redirects in `next.config.ts`. Remaining inner pages (`/about`, `/work`, `/work/[slug]`, `/services`, `/services/[slug]`, `/blog`, `/blog/[slug]`, `/contact`, `/privacy`, `/terms`) will be added right after design sign-off.
+> **Status:** Complete full-site build — Home, About, Work (+ 4 case studies), Services (+ all 27 dynamic service pages), Blog (+ 3 MDX guides), Contact, Privacy, Terms, 404, dynamic OG images per route, `sitemap.ts`, `robots.ts`, JSON-LD schemas, `/api/contact` lead form, and permanent 308 redirects for all legacy `.php`/`.html` URLs.
 
 ## Environment Variables
 

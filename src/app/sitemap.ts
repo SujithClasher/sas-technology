@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { WORK_PROJECTS } from "@/data/work";
+import { BLOG_POSTS } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -10,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.8 },
     { path: "/services", priority: 0.9 },
     { path: "/work", priority: 0.85 },
-    { path: "/blog", priority: 0.7 },
+    { path: "/blog", priority: 0.75 },
     { path: "/contact", priority: 0.85 },
     { path: "/privacy", priority: 0.3 },
     { path: "/terms", priority: 0.3 },
@@ -34,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.75,
+    })),
+    ...BLOG_POSTS.map((post) => ({
+      url: `${SITE.url}/blog/${post.slug}`,
+      lastModified: new Date(`${post.publishedAt}T00:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
   ];
 }

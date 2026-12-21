@@ -32,11 +32,11 @@ import { cn } from "@/lib/utils";
 const GROUPS_ORDER: ServiceGroup[] = ["marketing", "development", "design"];
 
 const PRIMARY_LINKS = [
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/#lead-form" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function SiteHeader() {

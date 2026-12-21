@@ -1,0 +1,42 @@
+When moving a business site off an older PHP template onto a modern framework like Next.js, visual polish is only half the job. A careless launch quietly breaks indexed URLs, strips verification tags, and forces Google to re-learn your site from scratch.
+
+Here is the practical checklist we follow before replacing any legacy website.
+
+## 1. Crawl Every Live URL First
+
+Before writing new code, crawl the existing domain and record:
+
+- Every `200 OK` page linked in navigation, footers, and `sitemap.xml`
+- Every `404` or broken link that visitors or crawlers might still request
+- Legacy misspelled URLs (for example, old pages like `contant-marketing.php`, `google-ads-managent.php`, or `megento-development.php`)
+- Active verification meta tags such as `google-site-verification`
+
+Treat the crawl export as your redirect blueprint.
+
+## 2. Map Permanent Redirects (308 / 301)
+
+Every old `.php` and `.html` URL should point directly to its closest clean destination—never dump all legacy pages onto the homepage unless no matching page exists.
+
+- Map service URLs 1-to-1 to their new `/services/[slug]` pages
+- Map misspelled or case-sensitive legacy paths alongside the clean spellings
+- Avoid redirect chains (`A → B → C`); go straight from `A → C`
+
+## 3. Clean Up Template Leftovers
+
+Older websites often carry unused demo routes, duplicate footers, broken stock links, or placeholder copy like `info@example.com`. Replacing those with accurate business details, real contact numbers, and a correct map pin improves both user trust and local SEO clarity.
+
+## 4. Ship Metadata, Sitemaps, and Schema on Day One
+
+At launch, verify that every key route outputs:
+
+- A unique `<title>` and meta description
+- A canonical URL pointing to the preferred HTTPS domain
+- Open Graph metadata and a clean share preview image
+- Updated `sitemap.xml` and `robots.txt`
+- Valid `LocalBusiness`, `Service`, and `FAQPage` structured data matching visible page text
+
+## 5. Monitor After Launch
+
+Once DNS points to the new build, spot-check your highest-value legacy redirects, resubmit your sitemap inside Google Search Console, and review crawl coverage for two to four weeks so any stray 404 gets redirected promptly.
+
+Planning a redesign? Explore our [SEO Services](/services/seo-services) or [Custom Website Design](/services/custom-website-design) process, or [send us your current URL](/contact) for a migration audit.
