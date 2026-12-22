@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/data/site";
-import { SERVICES } from "@/data/services";
-import { WORK_PROJECTS } from "@/data/work";
 import { BLOG_POSTS } from "@/data/blog";
+import { getStore } from "@/lib/cms-store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { services, projects, contact } = await getStore();
+  const baseUrl = contact.url.replace(/\/+$/, "");
   const now = new Date();
   const staticRoutes = [
     { path: "/", priority: 1.0 },
@@ -19,25 +21,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes.map((route) => ({
-      url: `${SITE.url}${route.path}`,
+      url: `${baseUrl}${route.path}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: route.priority,
     })),
-    ...SERVICES.map((s) => ({
-      url: `${SITE.url}/services/${s.slug}`,
+    ...services.map((s) => ({
+      url: `${baseUrl}/services/${s.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...WORK_PROJECTS.map((p) => ({
-      url: `${SITE.url}/work/${p.slug}`,
+    ...projects.map((p) => ({
+      url: `${baseUrl}/work/${p.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),
     ...BLOG_POSTS.map((post) => ({
-      url: `${SITE.url}/blog/${post.slug}`,
+      url: `${baseUrl}/blog/${post.slug}`,
       lastModified: new Date(`${post.publishedAt}T00:00:00Z`),
       changeFrequency: "monthly" as const,
       priority: 0.7,

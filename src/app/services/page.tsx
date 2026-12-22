@@ -5,47 +5,56 @@ import { PageHero } from "@/components/layout/page-hero";
 import { ServiceIcon } from "@/components/brand/service-icon";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
-import {
-  getServicesByGroup,
-  SERVICE_GROUPS,
-  type ServiceGroup,
-} from "@/data/services";
+import { SERVICE_GROUP_ORDER, SERVICE_GROUPS } from "@/data/services";
+import { getServices } from "@/lib/cms-store";
 
-export const metadata: Metadata = {
-  title: "Services — 27 Digital Marketing, Development & Design Solutions",
-  description:
-    "Explore all 27 services from Sas It Technology across Digital Marketing, Web & App Development, and UI/UX & Brand Design in Sector 63, Noida.",
-  alternates: { canonical: "/services" },
-};
+export const dynamic = "force-dynamic";
 
-const GROUPS: ServiceGroup[] = ["marketing", "development", "design"];
+export async function generateMetadata(): Promise<Metadata> {
+  const services = await getServices();
+  return {
+    title: `All ${services.length} Services — Marketing, Development, CRM, Marketplaces & Tenders`,
+    description: `Explore all ${services.length} dedicated service pages across Digital Marketing, App & Web Development, Website Design Package, CRM Development, Quick-Commerce/Marketplace Management, and Government/GeM Tender Filing.`,
+    alternates: { canonical: "/services" },
+  };
+}
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getServices();
+  const nonEmptyGroups = SERVICE_GROUP_ORDER.filter((groupId) =>
+    services.some((s) => s.group === groupId)
+  );
+
   return (
     <>
       <PageHero
-        eyebrow="All 27 Services"
-        title="Marketing, development, and design under one roof."
-        description="Every service keeps its own dedicated page, clear deliverables, process steps, and FAQs—with permanent redirects preserved from the previous website."
+        eyebrow={`All ${services.length} Services`}
+        title="Marketing, apps, CRM, marketplaces, and tenders under one roof."
+        description="Every service opens on its own SEO-friendly dedicated page with tailored deliverables, workflow steps, FAQs, and direct consultation links."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       >
         <Button asChild size="lg" variant="cta">
           <Link href="/contact">
-            Discuss Your Scope
+            Free Consultation
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
-        {GROUPS.map((g) => (
-          <Button key={g} asChild size="lg" variant="outlineDark">
-            <a href={`#${g}`}>{SERVICE_GROUPS[g].shortLabel} (9)</a>
-          </Button>
-        ))}
+        {nonEmptyGroups.map((g) => {
+          const count = services.filter((s) => s.group === g).length;
+          return (
+            <Button key={g} asChild size="lg" variant="outlineDark">
+              <a href={`#${g}`}>
+                {SERVICE_GROUPS[g].shortLabel} ({count})
+              </a>
+            </Button>
+          );
+        })}
       </PageHero>
 
       <div className="bg-white">
-        {GROUPS.map((groupId, groupIndex) => {
+        {nonEmptyGroups.map((groupId, groupIndex) => {
           const group = SERVICE_GROUPS[groupId];
-          const items = getServicesByGroup(groupId);
+          const items = services.filter((s) => s.group === groupId);
           return (
             <section
               key={groupId}
@@ -61,10 +70,11 @@ export default function ServicesPage() {
                   <div className="max-w-2xl">
                     <p
                       className={`text-[12px] font-semibold uppercase tracking-[0.14em] ${
-                        groupId === "marketing" ? "text-[#C2410C]" : "text-[#4F2FDA]"
+                        group.accent === "orange" ? "text-[#C2410C]" : "text-[#4F2FDA]"
                       }`}
                     >
-                      0{groupIndex + 1} &middot; {group.shortLabel} &middot; {items.length} Services
+                      0{groupIndex + 1} &middot; {group.shortLabel} &middot; {items.length}{" "}
+                      {items.length === 1 ? "Service" : "Services"}
                     </p>
                     <h2 className="mt-2 font-heading text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-[-0.025em] text-[#0B102D]">
                       {group.label}
@@ -77,7 +87,7 @@ export default function ServicesPage() {
 
                 <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((service, idx) => (
-                    <Reveal key={service.slug} delay={idx * 0.03}>
+                    <Reveal key={service.slug} delay={Math.min(idx * 0.03, 0.25)}>
                       <Link
                         href={`/services/${service.slug}`}
                         className="group flex h-full flex-col justify-between rounded-[22px] border border-[#E4E7F0] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4F2FDA]/35 hover:shadow-[0_18px_42px_-26px_rgba(7,15,36,0.22)]"
@@ -85,7 +95,7 @@ export default function ServicesPage() {
                         <div>
                           <span
                             className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl transition-colors ${
-                              groupId === "marketing"
+                              group.accent === "orange"
                                 ? "bg-[#FFF1EB] text-[#C2410C] group-hover:bg-[#FF6B2C] group-hover:text-[#070F24]"
                                 : "bg-[#F3F1FF] text-[#4F2FDA] group-hover:bg-[#4F2FDA] group-hover:text-white"
                             }`}

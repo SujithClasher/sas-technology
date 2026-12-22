@@ -1,4 +1,23 @@
-export type WorkCategory = "Web Development" | "E-Commerce" | "NGO & Social" | "Agency";
+export type WorkCategory =
+  | "Web Development"
+  | "E-Commerce"
+  | "NGO & Social"
+  | "Agency"
+  | "CRM & Software"
+  | "Marketplace & Tenders"
+  | "Digital Marketing"
+  | "Mobile App";
+
+export const ALL_WORK_CATEGORIES: WorkCategory[] = [
+  "Web Development",
+  "E-Commerce",
+  "NGO & Social",
+  "Agency",
+  "CRM & Software",
+  "Marketplace & Tenders",
+  "Digital Marketing",
+  "Mobile App",
+];
 
 export interface WorkProject {
   slug: string;
@@ -16,6 +35,7 @@ export interface WorkProject {
   gallery: { src: string; alt: string; width: number; height: number }[];
   accentColor: string;
   surfaceTint: string;
+  liveUrl?: string;
   confirmNote?: string;
 }
 

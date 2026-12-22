@@ -1,14 +1,36 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
-import { getServicesByGroup } from "@/data/services";
-import { getTelUrl, getWhatsAppUrl, SITE } from "@/data/site";
+import type { ServiceItem } from "@/data/services";
+import {
+  DEFAULT_CONTACT_SETTINGS,
+  getTelUrl,
+  getWhatsAppUrl,
+  type ContactSettings,
+} from "@/data/site";
 
-export function SiteFooter() {
-  const marketing = getServicesByGroup("marketing").slice(0, 6);
-  const development = getServicesByGroup("development").slice(0, 6);
-  const design = getServicesByGroup("design").slice(0, 6);
+export function SiteFooter({
+  services,
+  contact = DEFAULT_CONTACT_SETTINGS,
+}: {
+  services: ServiceItem[];
+  contact?: ContactSettings;
+}) {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
+  const marketing = services.filter((s) => s.group === "marketing").slice(0, 6);
+  const development = services.filter((s) => s.group === "development").slice(0, 6);
+  const marketplaceAndCrm = [
+    ...services.filter((s) => s.group === "crm").slice(0, 2),
+    ...services.filter((s) => s.group === "marketplace").slice(0, 4),
+  ];
   const year = new Date().getFullYear();
 
   return (
@@ -34,25 +56,25 @@ export function SiteFooter() {
           <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#FF8A56]">
-                Sector 63, Noida &middot; NCR
+                {contact.address.street}, {contact.address.city}
               </p>
               <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white">
-                Ready to build a sharper web presence that brings real inquiries?
+                Ready to scale your website, CRM, or marketplace accounts?
               </h2>
               <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#B4BCD0]">
-                Tell us what you are building, redesigning, or scaling. You will hear directly from our team with clear next steps.
+                Book a free consultation for marketing, development, custom CRM, quick-commerce account management, or GeM tender filing.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-3 lg:flex-nowrap">
               <Button asChild size="xl" variant="cta">
-                <Link href="/#lead-form">
-                  Request a Proposal
+                <Link href="/contact">
+                  Free Consultation
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
               <Button asChild size="xl" variant="outlineDark">
                 <a
-                  href={getWhatsAppUrl()}
+                  href={getWhatsAppUrl(undefined, contact)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -69,47 +91,62 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-7xl px-5 pb-24 pt-16 sm:px-6 lg:px-8 lg:pb-20">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" aria-label="Sas It Technology Home" className="inline-block">
+            <Link href="/" aria-label={`${contact.name} Home`} className="inline-block">
               <BrandLogo variant="dark" className="h-10" />
             </Link>
             <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-[#A8B2CA]">
-              Digital marketing, web development, and UI/UX design agency helping businesses across Noida, Delhi NCR, and India turn traffic into inquiries.
+              {contact.tagline}
             </p>
             <ul className="mt-6 space-y-3 text-[14px] text-[#C8D0E4]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9A8FFF]" aria-hidden="true" />
-                <span>{SITE.address.full}</span>
+                <span>{contact.address.full}</span>
               </li>
               <li>
                 <a
-                  href={getTelUrl()}
+                  href={getTelUrl(contact)}
                   className="inline-flex items-center gap-2.5 transition hover:text-white"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[#FF8A56]" aria-hidden="true" />
-                  <span>{SITE.phoneDisplay}</span>
+                  <span>{contact.phoneDisplay}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href={`mailto:${SITE.email}`}
+                  href={`mailto:${contact.email}`}
                   className="inline-flex items-center gap-2.5 transition hover:text-white"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[#9A8FFF]" aria-hidden="true" />
-                  <span>{SITE.email}</span>
+                  <span>{contact.email}</span>
                 </a>
               </li>
             </ul>
+            {contact.socials.length > 0 && (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {contact.socials.map((s) => (
+                  <a
+                    key={`${s.label}-${s.href}`}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-xs font-medium text-[#D4DBF0] transition hover:bg-white/12 hover:text-white"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="lg:col-span-2">
             <h3 className="font-heading text-sm font-semibold text-white">Company</h3>
             <ul className="mt-4 space-y-2.5 text-[14px] text-[#A8B2CA]">
               <li><Link href="/" className="transition hover:text-white">Home</Link></li>
-              <li><Link href="/about" className="transition hover:text-white">About Us</Link></li>
-              <li><Link href="/services" className="transition hover:text-white">All 27 Services</Link></li>
-              <li><Link href="/work" className="transition hover:text-white">Selected Work</Link></li>
+              <li><Link href="/about" className="transition hover:text-white">About</Link></li>
+              <li><Link href="/services" className="transition hover:text-white">All {services.length} Services</Link></li>
+              <li><Link href="/work" className="transition hover:text-white">Our Works</Link></li>
               <li><Link href="/blog" className="transition hover:text-white">Blog</Link></li>
-              <li><Link href="/contact" className="transition hover:text-white">Contact</Link></li>
+              <li><Link href="/contact" className="transition hover:text-white">Contact Us</Link></li>
             </ul>
           </div>
 
@@ -140,9 +177,9 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-heading text-sm font-semibold text-white">Design</h3>
+            <h3 className="font-heading text-sm font-semibold text-white">CRM &amp; Marketplaces</h3>
             <ul className="mt-4 space-y-2.5 text-[14px] text-[#A8B2CA]">
-              {design.map((s) => (
+              {marketplaceAndCrm.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className="transition hover:text-white">
                     {s.shortName}
@@ -154,13 +191,16 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-[13px] text-[#8E99B3] sm:flex-row sm:items-center">
-          <p>&copy; {year} {SITE.name}. All rights reserved.</p>
+          <p>&copy; {year} {contact.name}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy" className="transition hover:text-white">
               Privacy Policy
             </Link>
             <Link href="/terms" className="transition hover:text-white">
               Terms &amp; Conditions
+            </Link>
+            <Link href="/admin" className="transition hover:text-[#FFB08C]">
+              Admin Panel
             </Link>
           </div>
         </div>

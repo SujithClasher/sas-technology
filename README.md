@@ -1,19 +1,27 @@
-# Sas It Technology — Website Redesign (Next.js 16)
+# Sas It Technology — Website & Admin CMS (Next.js 16)
 
-Complete redesign of **https://sasittechnology.com/** (Sas It Technology, Sector 63, Noida) built with **Next.js 16**, **App Router**, **TypeScript**, **Tailwind CSS v4**, **shadcn/ui (Radix primitives)**, **Motion**, **Lucide icons**, **Zod**, **MDX**, and **Vercel Analytics**.
+Full-service agency website for **Sas It Technology** (Sector 63, Noida) built with **Next.js 16**, **App Router**, **TypeScript**, **Tailwind CSS v4**, **Radix primitives**, **Motion**, **Lucide icons**, **Zod**, **MDX**, and **Vercel Analytics**.
 
-> **Zero API keys required:** The site has **no `/api` routes** and **no required environment variables**. The lead form validates inputs client-side with Zod + honeypot, then opens a pre-filled email to `sasittechnology@gmail.com` or sends directly via WhatsApp (`+91 8168207399`).
+## Key Features
 
-## Included Pages
+- **40 Dedicated SEO-Friendly Service Pages** (`/services` & `/services/[slug]`) with custom titles, meta descriptions, keywords, `Service` + `FAQPage` + `BreadcrumbList` JSON-LD schema, dynamic OG images, and pre-selected consultation forms:
+  - **Digital Marketing (9):** Digital Marketing, Content Marketing, SEO Services, PPC Services, SMM Services, SMO Services, Google Ads Management, ORM Services, Performance Marketing Services
+  - **App & Web Development (8):** App Development, WordPress Development, PHP Development, CMS Web Development, E-Commerce Development, Magento Development, B2C Portal Development, B2B Portal Development
+  - **Website Design Package (9):** Website Design Package, Brand Logo Design, Static Website Design, Responsive Website Design, Dynamic Website Design, UI/UX Design, Landing Page Design, Graphic Design, Custom Website Design
+  - **CRM Development (2):** CRM Development, Custom CRM Development
+  - **Marketplace & Tender Management (12):** Swiggy Restaurant Account Management, Zomato Restaurant Account Management, Zepto Account Management, Amazon Minutes / Amazon Now Account Management, Flipkart Minutes Account Management, Nykaa Seller Account Management, Myntra Seller Account Management, Meesho Account Management, Flipkart Seller Account Management, Amazon Seller Account Management, Government Tender Filing, GeM Tender Filing
+- **Portfolio / Our Works** (`/work` & `/work/[slug]`): Dynamic case studies with dedicated URLs, device showcase frames, and category filtering.
+- **Navigation & Direct Contact:** `Home`, `Services` (5-group mega menu), `About`, `Our Works`, `Blog`, `Contact Us`, and `Free Consultation` CTA, with phone **`+91 816-8207-399`** and floating Call/WhatsApp actions.
+- **Admin Panel (`/admin`):** Manage **Services**, **Projects**, **Leads** (captured automatically from Home, Contact, and all Service forms + CSV export), and **Contact Details** (plus JSON backup Export/Import/Reset). No login wall is enabled right now — protect `/admin` with authentication before long-term public production use.
+- **MDX Blog** (`/blog` & `/blog/[slug]`): Technical guides with `@next/mdx`.
 
-- `/` — Home (Hero with **Illustrative** dashboard, client logos, services bento + all 27 tabs, portfolio filter, 4-step process, why us, testimonials `[CONFIRM]`, FAQ, lead form + Sector 63 Noida map)
-- `/about` — Company overview, mission/vision/value, legacy timeline `[CONFIRM]`
-- `/services` — Directory of all 27 services (9 Marketing, 9 Development, 9 Design)
-- `/services/[slug]` — 27 statically generated service pages from `src/data/services.ts`
-- `/work` & `/work/[slug]` — Portfolio + 4 real case studies (`mysanjivni`, `prakritik-bharat`, `heartkind-care-foundation`, `growtek-media`)
-- `/blog` & `/blog/[slug]` — 3 original MDX guides (`@next/mdx`)
-- `/contact` — Lead form, direct contacts, Sector 63 Noida map, and FAQ
-- `/privacy`, `/terms`, and custom `404`
+## Storage & Vercel Deployment
+
+The site builds and deploys on **Vercel with zero required environment variables**:
+
+- **Local dev / Node server / VPS:** Persists permanently to `data/cms-store.json` (git-ignored).
+- **Vercel (no DB env vars):** Uses warm runtime storage (`/tmp/sas-it-cms-store.json`) out of the box, with one-click **Export / Import JSON Backup** inside `/admin`.
+- **Vercel (permanent multi-region persistence):** Add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`) in Vercel Environment Variables — the app switches automatically with zero code changes.
 
 ## Local Development
 
@@ -22,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000` and `http://localhost:3000/admin`.
 
 ## Production Build
 
@@ -30,20 +38,3 @@ Open `http://localhost:3000`.
 npm run build
 npm run start
 ```
-
-## Deploy to Vercel (GitHub Import — Zero Env Setup)
-
-1. Push/keep this repository on GitHub (`SujithClasher/sas-technology`).
-2. Import the repository into **Vercel** (framework preset: **Next.js**).
-3. Click **Deploy** — no API keys or secret environment variables are required. (Optionally set `NEXT_PUBLIC_SITE_URL=https://sasittechnology.com`.)
-4. Connect `sasittechnology.com` in Vercel Domains.
-5. Verify in **Google Search Console** (meta tag `DGToYvnv5BpS8FLv3TWMAOHeplWzUlS8leg1NdQfqFI` is preserved in `src/app/layout.tsx`) and submit `https://sasittechnology.com/sitemap.xml`.
-6. Spot-check permanent 308 redirects for legacy `.php`/`.html` URLs (including `/contant-marketing.php`, `/google-ads-managent.php`, `/megento-development.php`, and `/ui/ux-design.php`).
-
-## Items Flagged `[CONFIRM]` Before Launch
-
-- **Legacy About-page metrics:** `100+ clients`, `100+ projects`, and `8+ years` vs. founded `2015` timeline (11 years by 2026).
-- **Testimonials:** Quotes & reviewer names (`Mahira S.`, `Sunil K.`, `Mohit T.`) carried over from the live homepage — confirm against Google Business Profile.
-- **Portfolio spelling & scope:** `MySanjivni` / `My Sanjeevni` / `MY SANJEEVN`, `PBW` / `Prakritik Bharat`, `HeartKind Care Foundation`, and `GrowTek Media`.
-- **Office location:** Confirm exact street address, building/floor, pin code, and Google Maps coordinates in Sector 63, Noida. (The previous site's embedded map pointed to Bangladesh/Bangalore and was replaced with Sector 63, Noida.)
-- **Social media links:** Previous site links were `#` placeholders; add verified URLs to `src/data/site.ts`.

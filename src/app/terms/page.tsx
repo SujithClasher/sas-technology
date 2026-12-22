@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
-import { SITE } from "@/data/site";
+import { getContactSettings } from "@/lib/cms-store";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: `General website usage terms and engagement guidelines for ${SITE.name}.`,
-  alternates: { canonical: "/terms" },
-};
+export const dynamic = "force-dynamic";
 
-export default function TermsPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const contact = await getContactSettings();
+  return {
+    title: "Terms & Conditions",
+    description: `General website usage terms and engagement guidelines for ${contact.name}.`,
+    alternates: { canonical: "/terms" },
+  };
+}
+
+export default async function TermsPage() {
+  const contact = await getContactSettings();
+
   return (
     <>
       <PageHero
         eyebrow="Legal · [CONFIRM]"
         title="Terms & Conditions"
-        description="General terms governing the use of the Sas It Technology website and informational materials."
+        description={`General terms governing the use of the ${contact.name} website and informational materials.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]}
       />
 
@@ -29,7 +36,7 @@ export default function TermsPage() {
               1. Informational Content
             </h2>
             <p className="mt-3">
-              Content on {SITE.url} describes our services, sample workflow visuals, and portfolio examples for informational purposes. Any dashboard preview labelled &ldquo;Illustrative&rdquo; represents example tracking layouts rather than guaranteed or live client results.
+              Content on {contact.url} describes our services, sample workflow visuals, and portfolio examples for informational purposes. Any dashboard preview labelled &ldquo;Illustrative&rdquo; represents example tracking layouts rather than guaranteed or live client results.
             </p>
           </div>
 
@@ -38,7 +45,7 @@ export default function TermsPage() {
               2. Project Scopes &amp; Agreements
             </h2>
             <p className="mt-3">
-              Submitting an inquiry form does not create a binding contract. Deliverables, timelines, payment schedules, and revision terms are governed strictly by a separate written proposal or statement of work agreed upon by both parties.
+              Submitting a consultation form does not create a binding contract. Deliverables, timelines, payment schedules, and revision terms are governed strictly by a separate written proposal or statement of work agreed upon by both parties.
             </p>
           </div>
 
@@ -47,7 +54,7 @@ export default function TermsPage() {
               3. Intellectual Property
             </h2>
             <p className="mt-3">
-              The Sas It Technology name, logo, and original website copy and code belong to {SITE.name}. Third-party client logos and project screenshots appear strictly as portfolio references and remain the property of their respective owners.
+              The {contact.name} name, logo, and original website copy and code belong to {contact.legalName}. Third-party client logos and project screenshots appear strictly as portfolio references and remain the property of their respective owners.
             </p>
           </div>
 
@@ -58,12 +65,12 @@ export default function TermsPage() {
             <p className="mt-3">
               Links to external services (such as Google Maps or WhatsApp) are provided for convenience. Questions regarding these terms can be directed to{" "}
               <a
-                href={`mailto:${SITE.email}`}
+                href={`mailto:${contact.email}`}
                 className="font-semibold text-[#4F2FDA] underline underline-offset-4"
               >
-                {SITE.email}
+                {contact.email}
               </a>{" "}
-              or {SITE.phoneDisplay}.
+              or {contact.phoneDisplay}.
             </p>
           </div>
         </div>

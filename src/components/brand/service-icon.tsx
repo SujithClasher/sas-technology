@@ -1,36 +1,49 @@
 import {
+  BadgeCheck,
+  Briefcase,
   Building2,
+  Clock,
   Code2,
   Database,
+  FileCheck2,
   FileText,
+  Flame,
   Frame,
   Globe,
+  Landmark,
   Layers,
   Layout,
   Megaphone,
   MonitorSmartphone,
   MousePointerClick,
   Package,
+  PackageCheck,
   Palette,
   PenTool,
   Rocket,
   Search,
+  Settings,
   Share2,
   ShieldCheck,
+  Shirt,
   ShoppingBag,
+  ShoppingCart,
   Smartphone,
   Sparkles,
   Store,
+  Tag,
   Target,
   Terminal,
   TrendingUp,
   Users,
+  Utensils,
+  Workflow,
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import type { ServiceItem } from "@/data/services";
+import type { ServiceIconName } from "@/data/services";
 
-const ICON_MAP: Record<ServiceItem["icon"], LucideIcon> = {
+export const ICON_MAP: Record<ServiceIconName, LucideIcon> = {
   megaphone: Megaphone,
   "file-text": FileText,
   search: Search,
@@ -58,15 +71,28 @@ const ICON_MAP: Record<ServiceItem["icon"], LucideIcon> = {
   rocket: Rocket,
   palette: Palette,
   frame: Frame,
+  workflow: Workflow,
+  settings: Settings,
+  utensils: Utensils,
+  flame: Flame,
+  clock: Clock,
+  "shopping-cart": ShoppingCart,
+  shirt: Shirt,
+  tag: Tag,
+  "package-check": PackageCheck,
+  "badge-check": BadgeCheck,
+  landmark: Landmark,
+  "file-check-2": FileCheck2,
+  briefcase: Briefcase,
 };
 
 export function ServiceIcon({
   name,
   className,
 }: {
-  name: ServiceItem["icon"];
+  name: string;
   className?: string;
 }) {
-  const Icon = ICON_MAP[name];
+  const Icon = ICON_MAP[name as ServiceIconName] ?? Layers;
   return <Icon className={className} aria-hidden="true" />;
 }

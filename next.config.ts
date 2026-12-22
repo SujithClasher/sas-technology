@@ -70,8 +70,9 @@ const legacyRedirects = [
   { source: "/orm-services.php", destination: "/services/orm-services", permanent: true },
   { source: "/performance-marketing-services.php", destination: "/services/performance-marketing", permanent: true },
 
-  // Development services (9) + misspelled URLs
-  { source: "/web-development.php", destination: "/services/web-development", permanent: true },
+  // Development services (8) + legacy redirects
+  { source: "/web-development.php", destination: "/services#development", permanent: true },
+  { source: "/services/web-development", destination: "/services#development", permanent: true },
   { source: "/app-development.php", destination: "/services/app-development", permanent: true },
   { source: "/wordpress-development.php", destination: "/services/wordpress-development", permanent: true },
   { source: "/php-development.php", destination: "/services/php-development", permanent: true },
@@ -82,6 +83,14 @@ const legacyRedirects = [
   { source: "/magento-development.php", destination: "/services/magento-development", permanent: true },
   { source: "/b2c-portal-development.php", destination: "/services/b2c-portal-development", permanent: true },
   { source: "/b2b-portal-development.php", destination: "/services/b2b-portal-development", permanent: true },
+
+  // CRM & Marketplace / Tender typo redirects
+  { source: "/crm-developement", destination: "/services/crm-development", permanent: true },
+  { source: "/services/crm-developement", destination: "/services/crm-development", permanent: true },
+  { source: "/custom-crm-developement", destination: "/services/custom-crm-development", permanent: true },
+  { source: "/services/custom-crm-developement", destination: "/services/custom-crm-development", permanent: true },
+  { source: "/services/government-tender-filling", destination: "/services/government-tender-filing", permanent: true },
+  { source: "/services/gem-tender-filling", destination: "/services/gem-tender-filing", permanent: true },
 
   // Design services (9) + case/slash variants
   { source: "/Website-design-package.php", destination: "/services/website-design-package", permanent: true },

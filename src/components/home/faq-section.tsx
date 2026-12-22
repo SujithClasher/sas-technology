@@ -8,9 +8,17 @@ import {
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 import { HOME_FAQS } from "@/data/home";
-import { getWhatsAppUrl } from "@/data/site";
+import {
+  DEFAULT_CONTACT_SETTINGS,
+  getWhatsAppUrl,
+  type ContactSettings,
+} from "@/data/site";
 
-export function FaqSection() {
+export function FaqSection({
+  contact = DEFAULT_CONTACT_SETTINGS,
+}: {
+  contact?: ContactSettings;
+}) {
   return (
     <section
       id="faq"
@@ -32,7 +40,7 @@ export function FaqSection() {
               <div className="mt-6">
                 <Button asChild variant="outlineLight" size="lg">
                   <a
-                    href={getWhatsAppUrl()}
+                    href={getWhatsAppUrl(undefined, contact)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

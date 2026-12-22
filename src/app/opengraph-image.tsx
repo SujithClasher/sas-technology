@@ -1,12 +1,16 @@
 import { ImageResponse } from "next/og";
+import { getStore } from "@/lib/cms-store";
 
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = "image/png";
+export const dynamic = "force-dynamic";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const { contact, services } = await getStore();
+
   return new ImageResponse(
     (
       <div
@@ -41,22 +45,22 @@ export default function OpenGraphImage() {
               color: "#C8D0E4",
             }}
           >
-            Sas It Technology &middot; Sector 63, Noida
+            {contact.name} &middot; {contact.address.street}, {contact.address.city}
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "920px" }}>
-          <div style={{ fontSize: "66px", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
-            Websites &amp; Digital Marketing Built to Convert Leads.
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "960px" }}>
+          <div style={{ fontSize: "62px", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+            Marketing, Web, CRM, Marketplaces &amp; Tenders.
           </div>
-          <div style={{ fontSize: "28px", color: "#B4BCD0", lineHeight: 1.4 }}>
-            SEO &bull; Google Ads &bull; Web &amp; App Development &bull; UI/UX Design
+          <div style={{ fontSize: "26px", color: "#B4BCD0", lineHeight: 1.4 }}>
+            {services.length} Dedicated SEO Pages &bull; Swiggy, Zomato, Zepto, Amazon, Flipkart &amp; GeM
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "22px", color: "#9A8FFF" }}>
-          <span>sasittechnology.com</span>
-          <span style={{ color: "#FF8A56" }}>+91 8168207399</span>
+          <span>{contact.url.replace(/^https?:\/\//, "")}</span>
+          <span style={{ color: "#FF8A56" }}>{contact.phoneDisplay}</span>
         </div>
       </div>
     ),

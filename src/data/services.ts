@@ -1,4 +1,94 @@
-export type ServiceGroup = "marketing" | "development" | "design";
+export type ServiceGroup =
+  | "marketing"
+  | "development"
+  | "design"
+  | "crm"
+  | "marketplace";
+
+export type ServiceIconName =
+  | "megaphone"
+  | "file-text"
+  | "search"
+  | "mouse-pointer-click"
+  | "share-2"
+  | "users"
+  | "target"
+  | "shield-check"
+  | "trending-up"
+  | "code-2"
+  | "smartphone"
+  | "globe"
+  | "terminal"
+  | "database"
+  | "shopping-bag"
+  | "layers"
+  | "store"
+  | "building-2"
+  | "package"
+  | "sparkles"
+  | "layout"
+  | "monitor-smartphone"
+  | "zap"
+  | "pen-tool"
+  | "rocket"
+  | "palette"
+  | "frame"
+  | "workflow"
+  | "settings"
+  | "utensils"
+  | "flame"
+  | "clock"
+  | "shopping-cart"
+  | "shirt"
+  | "tag"
+  | "package-check"
+  | "badge-check"
+  | "landmark"
+  | "file-check-2"
+  | "briefcase";
+
+export const SERVICE_ICON_NAMES: ServiceIconName[] = [
+  "megaphone",
+  "file-text",
+  "search",
+  "mouse-pointer-click",
+  "share-2",
+  "users",
+  "target",
+  "shield-check",
+  "trending-up",
+  "code-2",
+  "smartphone",
+  "globe",
+  "terminal",
+  "database",
+  "shopping-bag",
+  "layers",
+  "store",
+  "building-2",
+  "package",
+  "sparkles",
+  "layout",
+  "monitor-smartphone",
+  "zap",
+  "pen-tool",
+  "rocket",
+  "palette",
+  "frame",
+  "workflow",
+  "settings",
+  "utensils",
+  "flame",
+  "clock",
+  "shopping-cart",
+  "shirt",
+  "tag",
+  "package-check",
+  "badge-check",
+  "landmark",
+  "file-check-2",
+  "briefcase",
+];
 
 export interface ServiceFaq {
   question: string;
@@ -19,36 +109,21 @@ export interface ServiceItem {
   process: { step: string; title: string; detail: string }[];
   faqs: ServiceFaq[];
   relatedSlugs: string[];
-  icon:
-    | "megaphone"
-    | "file-text"
-    | "search"
-    | "mouse-pointer-click"
-    | "share-2"
-    | "users"
-    | "target"
-    | "shield-check"
-    | "trending-up"
-    | "code-2"
-    | "smartphone"
-    | "globe"
-    | "terminal"
-    | "database"
-    | "shopping-bag"
-    | "layers"
-    | "store"
-    | "building-2"
-    | "package"
-    | "sparkles"
-    | "layout"
-    | "monitor-smartphone"
-    | "zap"
-    | "pen-tool"
-    | "rocket"
-    | "palette"
-    | "frame";
+  icon: ServiceIconName;
   featured?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string[];
+  overview?: string;
 }
+
+export const SERVICE_GROUP_ORDER: ServiceGroup[] = [
+  "marketing",
+  "development",
+  "design",
+  "crm",
+  "marketplace",
+];
 
 export const SERVICE_GROUPS: Record<
   ServiceGroup,
@@ -64,19 +139,35 @@ export const SERVICE_GROUPS: Record<
   },
   development: {
     id: "development",
-    label: "Web & App Development",
+    label: "App & Web Development",
     shortLabel: "Development",
     description:
-      "Fast, maintainable websites, mobile applications, e-commerce stores, and B2B/B2C portals built around business workflows.",
+      "Mobile apps, WordPress, PHP, CMS websites, e-commerce stores, Magento, and B2B/B2C portals built around business workflows.",
     accent: "violet",
   },
   design: {
     id: "design",
-    label: "UI/UX & Brand Design",
+    label: "Website Design Package",
     shortLabel: "Design",
     description:
       "Clear visual identities, responsive web layouts, landing pages, and product interfaces designed to turn visitors into leads.",
     accent: "indigo",
+  },
+  crm: {
+    id: "crm",
+    label: "CRM Development",
+    shortLabel: "CRM",
+    description:
+      "Lead tracking, sales pipelines, follow-up automation, and custom CRM software tailored around how your team closes deals.",
+    accent: "violet",
+  },
+  marketplace: {
+    id: "marketplace",
+    label: "Marketplace & Tender Management",
+    shortLabel: "Marketplaces & Tenders",
+    description:
+      "End-to-end onboarding, catalog optimization, ads, and account growth across food delivery, quick-commerce, e-commerce marketplaces, and Government/GeM tenders.",
+    accent: "orange",
   },
 };
 
@@ -404,7 +495,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "performance-marketing",
-    name: "Performance Marketing",
+    name: "Performance Marketing Services",
     shortName: "Performance Marketing",
     group: "marketing",
     legacyUrls: ["/performance-marketing-services.php"],
@@ -412,7 +503,7 @@ export const SERVICES: ServiceItem[] = [
     excerpt:
       "Iterative testing across ads, audiences, creatives, and landing pages to improve acquisition efficiency.",
     heroDescription:
-      "Performance marketing combines paid media, landing page optimization, and conversion tracking in a disciplined testing loop so every budget decision is backed by real data.",
+      "Performance marketing services combining paid media, landing page optimization, and conversion tracking in a disciplined testing loop so every budget decision is backed by real data.",
     problem:
       "Scaling ad spend without testing landing pages, creatives, and lead quality simply multiplies acquisition costs.",
     deliverables: [
@@ -437,46 +528,13 @@ export const SERVICES: ServiceItem[] = [
     ],
     relatedSlugs: ["ppc-services", "google-ads-management", "landing-page-design"],
     icon: "trending-up",
+    seoTitle: "Performance Marketing Services in Noida & India",
+    seoDescription:
+      "Data-backed performance marketing services covering Google Ads, Meta Ads, conversion tracking, landing page testing, and CPL optimization.",
+    seoKeywords: ["performance marketing services", "ROI marketing agency Noida", "paid acquisition India"],
   },
 
-  // ================= DEVELOPMENT (9) =================
-  {
-    slug: "web-development",
-    name: "Web Development",
-    shortName: "Web Development",
-    group: "development",
-    legacyUrls: ["/web-development.php"],
-    tagline: "Fast, accessible, SEO-ready websites engineered for modern devices.",
-    excerpt:
-      "Custom Next.js, React, PHP, and CMS websites structured for speed, security, and lead conversion.",
-    heroDescription:
-      "From marketing sites to scalable web applications, we build clean, responsive websites with solid technical SEO, fast load times, and simple content workflows.",
-    problem:
-      "Bloated themes, fragile plugins, and slow mobile loading cost you both rankings and impatient visitors before they ever read your pitch.",
-    deliverables: [
-      "Information architecture & responsive UI implementation",
-      "Mobile-first, accessible front-end & backend build",
-      "Technical SEO fundamentals, schema & sitemap",
-      "Forms, CRM/email integration & analytics setup",
-      "Deployment, SSL & handover documentation",
-    ],
-    process: defaultProcess("web platform"),
-    faqs: [
-      {
-        question: "Which tech stack do you use?",
-        answer:
-          "We choose what fits your team and goals—including Next.js/TypeScript for performance-critical sites, as well as WordPress, PHP, and e-commerce platforms.",
-      },
-      {
-        question: "Will the website work smoothly on mobile?",
-        answer:
-          "Yes. Every layout is built and checked across mobile, tablet, and desktop breakpoints before handover.",
-      },
-    ],
-    relatedSlugs: ["custom-website-design", "ecommerce-development", "seo-services"],
-    icon: "code-2",
-    featured: true,
-  },
+  // ================= DEVELOPMENT (8) =================
   {
     slug: "app-development",
     name: "App Development",
@@ -510,7 +568,7 @@ export const SERVICES: ServiceItem[] = [
           "Yes. Most mobile apps pair with a secure backend API and lightweight admin interface for managing content or orders.",
       },
     ],
-    relatedSlugs: ["ui-ux-design", "web-development", "b2c-portal-development"],
+    relatedSlugs: ["ui-ux-design", "custom-crm-development", "b2c-portal-development"],
     icon: "smartphone",
   },
   {
@@ -582,7 +640,7 @@ export const SERVICES: ServiceItem[] = [
           "Yes—server-side validation, prepared SQL queries, CSRF protection, and sanitized output are standard.",
       },
     ],
-    relatedSlugs: ["web-development", "b2b-portal-development", "cms-web-development"],
+    relatedSlugs: ["custom-crm-development", "b2b-portal-development", "cms-web-development"],
     icon: "terminal",
   },
   {
@@ -618,7 +676,7 @@ export const SERVICES: ServiceItem[] = [
           "Yes. SEO metadata fields, canonical URLs, and 301/308 redirect management are included in every migration plan.",
       },
     ],
-    relatedSlugs: ["wordpress-development", "web-development", "content-marketing"],
+    relatedSlugs: ["wordpress-development", "crm-development", "content-marketing"],
     icon: "database",
   },
   {
@@ -691,7 +749,7 @@ export const SERVICES: ServiceItem[] = [
           "Magento shines for complex B2B/multi-store catalogs. For smaller stores, leaner platforms typically lower hosting and maintenance costs.",
       },
     ],
-    relatedSlugs: ["ecommerce-development", "b2b-portal-development", "web-development"],
+    relatedSlugs: ["ecommerce-development", "b2b-portal-development", "amazon-seller-account-management"],
     icon: "layers",
   },
   {
@@ -763,7 +821,7 @@ export const SERVICES: ServiceItem[] = [
           "Yes, when those systems provide APIs or structured import/export pipelines.",
       },
     ],
-    relatedSlugs: ["b2c-portal-development", "php-development", "web-development"],
+    relatedSlugs: ["b2c-portal-development", "php-development", "crm-development"],
     icon: "building-2",
   },
 
@@ -873,7 +931,7 @@ export const SERVICES: ServiceItem[] = [
           "Yes. Modern static architectures support adding MDX articles or a CMS smoothly whenever you need it.",
       },
     ],
-    relatedSlugs: ["responsive-website-design", "dynamic-website-design", "web-development"],
+    relatedSlugs: ["responsive-website-design", "dynamic-website-design", "seo-services"],
     icon: "layout",
   },
   {
@@ -945,7 +1003,7 @@ export const SERVICES: ServiceItem[] = [
           "Yes—using incremental static generation and smart caching keeps dynamic sites fast for users and crawlers.",
       },
     ],
-    relatedSlugs: ["cms-web-development", "web-development", "wordpress-development"],
+    relatedSlugs: ["cms-web-development", "custom-crm-development", "wordpress-development"],
     icon: "zap",
   },
   {
@@ -1090,9 +1148,699 @@ export const SERVICES: ServiceItem[] = [
           "Yes. We crawl legacy URLs and map permanent redirects so search equity and bookmarks transition cleanly.",
       },
     ],
-    relatedSlugs: ["ui-ux-design", "web-development", "brand-logo-design"],
+    relatedSlugs: ["ui-ux-design", "ecommerce-development", "brand-logo-design"],
     icon: "frame",
     featured: true,
+  },
+
+  // ================= CRM DEVELOPMENT (2) =================
+  {
+    slug: "crm-development",
+    name: "CRM Development",
+    shortName: "CRM Development",
+    group: "crm",
+    legacyUrls: ["/crm-developement", "/crm-development.php"],
+    tagline: "Centralize leads, follow-ups, sales pipelines, and customer history in one platform.",
+    excerpt:
+      "Streamlined CRM implementation and development to eliminate missed inquiries and spreadsheet chaos.",
+    heroDescription:
+      "We design, build, and deploy CRM systems that capture every inquiry from your website, calls, WhatsApp, and ad campaigns—giving your sales team clear stages, reminders, and reporting.",
+    overview:
+      "Growing teams lose high-intent inquiries when leads sit scattered across WhatsApp chats, email threads, and disconnected Excel sheets. Our CRM development services bring lead capture, assignment rules, status tracking, quotation follow-ups, and team performance visibility into a single, easy-to-use workspace.",
+    problem:
+      "Missed callbacks, untracked sales stages, and zero follow-up reminders quietly leak revenue from marketing budgets you have already paid for.",
+    deliverables: [
+      "Sales pipeline, lead stage & user-role mapping",
+      "Lead capture integration from web forms, ads & WhatsApp",
+      "Automated follow-up tasks, reminders & email/SMS alerts",
+      "Contact history, notes, attachments & quote tracking",
+      "Management dashboards, export reports & team onboarding",
+    ],
+    process: defaultProcess("CRM workflow"),
+    faqs: [
+      {
+        question: "Can the CRM automatically capture leads from Google Ads and our website?",
+        answer:
+          "Yes. We connect website forms, landing pages, Meta Lead Ads, Google lead extensions, and WhatsApp inquiries directly into your CRM pipeline so nothing is copied manually.",
+      },
+      {
+        question: "Can different sales reps have restricted visibility?",
+        answer:
+          "Yes. Role-based permissions ensure admins see complete analytics and team activity while executives view their assigned leads and daily tasks.",
+      },
+      {
+        question: "Do you provide training after launch?",
+        answer:
+          "Every CRM engagement includes practical walkthrough documentation and live onboarding so your team adopts it quickly.",
+      },
+    ],
+    relatedSlugs: ["custom-crm-development", "php-development", "b2b-portal-development"],
+    icon: "database",
+    featured: true,
+    seoTitle: "CRM Development Services in Noida & Delhi NCR",
+    seoDescription:
+      "CRM development services for Indian businesses—centralize leads, automate follow-ups, track sales pipelines, and integrate website, WhatsApp, and ad inquiries.",
+    seoKeywords: [
+      "CRM development services",
+      "CRM development company Noida",
+      "sales pipeline CRM software India",
+      "lead management CRM",
+    ],
+  },
+  {
+    slug: "custom-crm-development",
+    name: "Custom CRM Development",
+    shortName: "Custom CRM",
+    group: "crm",
+    legacyUrls: ["/custom-crm-developement", "/custom-crm-development.php"],
+    tagline: "Bespoke CRM software engineered around your exact sales, operations, and billing flow.",
+    excerpt:
+      "Purpose-built web and mobile CRM platforms without recurring per-seat SaaS fees or rigid module limits.",
+    heroDescription:
+      "When off-the-shelf CRMs force awkward workarounds or expensive per-user licensing, our custom CRM development team builds tailored software matching your exact workflows, approvals, and integrations.",
+    overview:
+      "Every industry runs differently—real estate brokers track site visits, agencies track retainers and briefs, manufacturers track dealer inquiries, and service teams track AMC renewals. We architect custom CRM systems with your exact fields, approval chains, multi-branch permissions, invoice exports, and API integrations so you own the software outright.",
+    problem:
+      "Generic SaaS CRMs charge steeply per seat while burying the exact reports, approval steps, and regional integrations your team actually uses daily.",
+    deliverables: [
+      "Business process discovery & database schema blueprint",
+      "Custom UI/UX for desktop sales teams & mobile field reps",
+      "Multi-branch roles, audit logs & automated workflow triggers",
+      "API integrations (WhatsApp Business, payment gateways, ERP, accounting)",
+      "Deployment, source-code handover & ongoing support options",
+    ],
+    process: defaultProcess("custom CRM architecture"),
+    faqs: [
+      {
+        question: "How is custom CRM development different from buying a SaaS subscription?",
+        answer:
+          "You avoid escalating per-user monthly license fees and get modules, reports, and automations tailored precisely to your operations—with full data ownership.",
+      },
+      {
+        question: "Can we migrate existing Excel or legacy CRM data?",
+        answer:
+          "Yes. We clean, map, and import historical contacts, deals, and notes while verifying duplicates before go-live.",
+      },
+      {
+        question: "Can custom CRM include field-agent mobile access?",
+        answer:
+          "Yes. We deliver mobile-responsive web dashboards and can pair them with dedicated Android/iOS companion apps where required.",
+      },
+    ],
+    relatedSlugs: ["crm-development", "app-development", "b2b-portal-development"],
+    icon: "workflow",
+    featured: true,
+    seoTitle: "Custom CRM Development Company in Noida, India",
+    seoDescription:
+      "Tailored custom CRM development services with multi-role pipelines, WhatsApp & ERP integrations, custom reports, and zero per-seat SaaS lock-in.",
+    seoKeywords: [
+      "custom CRM development",
+      "bespoke CRM software India",
+      "custom CRM development Noida",
+      "enterprise CRM solution",
+    ],
+  },
+
+  // ================= MARKETPLACE & TENDER MANAGEMENT (12) =================
+  {
+    slug: "swiggy-restaurant-account-management",
+    name: "Swiggy Restaurant Account Management",
+    shortName: "Swiggy Management",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Optimize menu conversion, ratings, ads, and order volume on Swiggy.",
+    excerpt:
+      "Full-service Swiggy partner account management covering onboarding, menu engineering, offers, and visibility ads.",
+    heroDescription:
+      "Grow repeat and first-time food orders with dedicated Swiggy restaurant account management—from FSSAI onboarding and high-converting menu design to CPC ad bidding and payout reconciliation.",
+    overview:
+      "Ranking inside Swiggy depends on more than uploading a PDF menu. Item naming, combo pricing, dish photography, prep-time discipline, discount margins, and targeted ad placement all drive click-to-order conversion. We manage your Swiggy Partner dashboard end-to-end so your kitchen focuses on food quality while orders scale profitably.",
+    problem:
+      "Poorly structured menus, unmonitored ad spend, aggressive blanket discounts, and stock-out penalties erode both visibility and restaurant profit margins on Swiggy.",
+    deliverables: [
+      "Restaurant onboarding, FSSAI & GST compliance documentation support",
+      "SEO-rich menu engineering, descriptions, combos & dish categorization",
+      "Discount, coupon & margin-safe promotional calendar planning",
+      "Swiggy CPC / banner ad campaign setup & ROAS tracking",
+      "Rating improvement plan, review response & weekly payout audit",
+    ],
+    process: defaultProcess("Swiggy restaurant account"),
+    faqs: [
+      {
+        question: "Do you handle new Swiggy restaurant onboarding as well as existing accounts?",
+        answer:
+          "Yes. We help new outlets go live smoothly and audit underperforming existing kitchens to recover impressions, conversion, and order volume.",
+      },
+      {
+        question: "How do you protect profit margins while running discounts?",
+        answer:
+          "We calculate dish-level margins before recommending combos, minimum-cart offers, or ad bids so order growth does not wipe out profitability.",
+      },
+    ],
+    relatedSlugs: ["zomato-restaurant-account-management", "zepto-account-management", "performance-marketing"],
+    icon: "utensils",
+    featured: true,
+    seoTitle: "Swiggy Restaurant Account Management Services in India",
+    seoDescription:
+      "Professional Swiggy restaurant account management—onboarding, menu optimization, Swiggy Ads, combo pricing, review management, and payout audits.",
+    seoKeywords: [
+      "Swiggy restaurant account management",
+      "Swiggy onboarding services",
+      "Swiggy ads management agency",
+      "cloud kitchen growth India",
+    ],
+  },
+  {
+    slug: "zomato-restaurant-account-management",
+    name: "Zomato Restaurant Account Management",
+    shortName: "Zomato Management",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Scale impressions, menu-to-order conversion, and profitability on Zomato.",
+    excerpt:
+      "End-to-end Zomato merchant account management covering onboarding, menu SEO, Hyperpure coordination, ads, and ratings.",
+    heroDescription:
+      "Turn casual browsers into loyal repeat diners with structured Zomato restaurant account management—optimizing menus, photos, ad campaigns, offers, and customer feedback loops.",
+    overview:
+      "On Zomato, tiny improvements in menu hierarchy, dish descriptions, add-ons, and average order value dramatically lift monthly revenue. Our marketplace specialists manage daily menu health, item availability checks, festive campaign calendars, Zomato Dining/Delivery promotions, and weekly business analytics.",
+    problem:
+      "High ad bills with weak menu-to-cart conversion, delayed complaint resolutions, and mismatched packaging/pricing keep outlets buried beneath local competitors.",
+    deliverables: [
+      "Zomato merchant onboarding & listing verification support",
+      "High-converting menu layout, tags, add-ons & upsell combos",
+      "Zomato Ads bidding, day-parting & locality targeting",
+      "Promotional offer structuring & average-order-value optimization",
+      "Customer review tracking, rating recovery & reconciliation reports",
+    ],
+    process: defaultProcess("Zomato restaurant account"),
+    faqs: [
+      {
+        question: "Can you manage both Swiggy and Zomato together for multiple outlets?",
+        answer:
+          "Yes. We support single restaurants, cloud kitchens, and multi-city brands across both Swiggy and Zomato under unified weekly reporting.",
+      },
+      {
+        question: "How quickly can menu changes reflect on order performance?",
+        answer:
+          "Visibility and add-on uptake typically show measurable movement within the first few weeks once menu structure, imagery, and ad targeting stabilize.",
+      },
+    ],
+    relatedSlugs: ["swiggy-restaurant-account-management", "zepto-account-management", "graphic-design"],
+    icon: "flame",
+    featured: true,
+    seoTitle: "Zomato Restaurant Account Management Services in India",
+    seoDescription:
+      "Grow Zomato orders profitably with onboarding, menu optimization, Zomato Ads, combo strategies, review management, and weekly payout reconciliation.",
+    seoKeywords: [
+      "Zomato restaurant account management",
+      "Zomato onboarding agency",
+      "Zomato ads management",
+      "restaurant aggregator management India",
+    ],
+  },
+  {
+    slug: "zepto-account-management",
+    name: "Zepto Account Management",
+    shortName: "Zepto Management",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Win shelf visibility and fast repeat velocity across Zepto dark stores.",
+    excerpt:
+      "Quick-commerce account management for D2C and FMCG brands launching and scaling on Zepto.",
+    heroDescription:
+      "Navigate Zepto onboarding, dark-store replenishment, keyword-rich cataloging, promotional slots, and performance advertising with dedicated quick-commerce account management.",
+    overview:
+      "Quick-commerce moves in minutes—out-of-stock SKUs, poor thumbnail clarity, or missed replenishment POs immediately hand your shelf space to rival brands. We help FMCG, personal care, snacking, and lifestyle brands manage Zepto Brand Portal listings, dark-store fill rates, search ads, and category growth plans.",
+    problem:
+      "Launching on Zepto without disciplined fill-rate monitoring, high-impact hero images, and SKU-level ad controls causes rapid stockouts and stalled velocity.",
+    deliverables: [
+      "Zepto brand onboarding, documentation & SKU approval coordination",
+      "Search-optimized titles, pack-size attributes & conversion-ready image briefs",
+      "Dark-store inventory monitoring, PO tracking & fill-rate alerts",
+      "Zepto search, category & display ad campaign management",
+      "Pricing parity checks, promo calendars & monthly sell-through reports",
+    ],
+    process: defaultProcess("Zepto quick-commerce account"),
+    faqs: [
+      {
+        question: "Which brands benefit most from Zepto account management?",
+        answer:
+          "FMCG, packaged food & beverages, personal care, baby care, home essentials, electronics accessories, and impulse D2C brands seeking high-frequency urban demand.",
+      },
+      {
+        question: "Do you track dark-store stockouts and PO timelines?",
+        answer:
+          "Yes. Monitoring fill rates and replenishment schedules is core to protecting ranking and avoiding wasted ad spend on out-of-stock SKUs.",
+      },
+    ],
+    relatedSlugs: [
+      "amazon-minutes-now-account-management",
+      "flipkart-minutes-account-management",
+      "amazon-seller-account-management",
+    ],
+    icon: "zap",
+    seoTitle: "Zepto Account Management Services | Quick-Commerce Agency",
+    seoDescription:
+      "Dedicated Zepto seller and brand account management—onboarding, SKU cataloging, dark-store fill-rate tracking, Zepto ads, and quick-commerce growth.",
+    seoKeywords: [
+      "Zepto account management",
+      "Zepto seller onboarding",
+      "quick commerce agency India",
+      "Zepto ads management",
+    ],
+  },
+  {
+    slug: "amazon-minutes-now-account-management",
+    name: "Amazon Minutes / Amazon Now Account Management",
+    shortName: "Amazon Minutes / Now",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Capture ultra-fast local demand on Amazon Minutes / Amazon Now.",
+    excerpt:
+      "Dedicated onboarding, catalog structuring, local-fulfillment readiness, and growth ads for Amazon's quick-commerce channel.",
+    heroDescription:
+      "Prepare your brand for instant-delivery shoppers with Amazon Minutes / Amazon Now account management—covering eligibility, SKU prioritization, hyperlocal inventory sync, and Sponsored visibility.",
+    overview:
+      "Ultra-fast delivery channels reward tight assortment selection, competitive pack pricing, crisp product thumbnails, and reliable fulfillment availability. We manage the operational details between your main Amazon catalog and Amazon Minutes / Amazon Now so top-moving SKUs stay discoverable, stocked, and converting.",
+    problem:
+      "Slow catalog updates, misaligned local pricing, and unoptimized hero titles prevent everyday essentials and fast-moving SKUs from winning hyperlocal Amazon placements.",
+    deliverables: [
+      "Amazon Minutes / Amazon Now onboarding & catalog readiness review",
+      "Fast-mover SKU selection, title SEO & thumbnail optimization",
+      "Hyperlocal pricing, pack-variant & availability checks",
+      "Sponsored search visibility & promotional event coordination",
+      "Sales velocity, return trend & payout reconciliation summaries",
+    ],
+    process: defaultProcess("Amazon Minutes / Amazon Now channel"),
+    faqs: [
+      {
+        question: "Can you manage our regular Amazon Seller account alongside Amazon Now?",
+        answer:
+          "Yes. Managing both together keeps pricing, branding, A+ content, and inventory aligned across standard and instant-delivery orders.",
+      },
+      {
+        question: "How do you decide which SKUs to list for instant delivery?",
+        answer:
+          "We analyze repeat frequency, order weight, margin structure, and local search velocity to prioritize the strongest rapid-delivery assortment.",
+      },
+    ],
+    relatedSlugs: [
+      "amazon-seller-account-management",
+      "flipkart-minutes-account-management",
+      "zepto-account-management",
+    ],
+    icon: "clock",
+    seoTitle: "Amazon Minutes / Amazon Now Account Management Services",
+    seoDescription:
+      "Scale instant-delivery sales with Amazon Minutes / Amazon Now account management—catalog setup, SKU selection, hyperlocal inventory, and ad optimization.",
+    seoKeywords: [
+      "Amazon Minutes account management",
+      "Amazon Now account management",
+      "Amazon quick commerce services India",
+    ],
+  },
+  {
+    slug: "flipkart-minutes-account-management",
+    name: "Flipkart Minutes Account Management",
+    shortName: "Flipkart Minutes",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Accelerate hyperlocal conversions and catalog health on Flipkart Minutes.",
+    excerpt:
+      "End-to-end Flipkart Minutes brand operations covering onboarding, rapid-delivery cataloging, stock monitoring, and ad growth.",
+    heroDescription:
+      "Build consistent quick-commerce velocity with Flipkart Minutes account management—aligning your high-demand SKUs, pricing, inventory alerts, and promotional participation.",
+    overview:
+      "Winning in Flipkart Minutes requires disciplined execution across listing clarity, competitive discounting, rapid fulfillment stock, and campaign timing during peak demand windows. Our team handles day-to-day dashboard hygiene, catalog fixes, advertising, and weekly performance reviews.",
+    problem:
+      "Brands lose quick-commerce momentum when listings stay incomplete, pricing drifts out of market bands, or key SKUs miss peak weekend replenishment.",
+    deliverables: [
+      "Flipkart Minutes onboarding & seller eligibility coordination",
+      "Catalog SEO, attribute hygiene & rapid-scan product visuals",
+      "Inventory fill-rate tracking & replenishment planning",
+      "Sponsored placement, flash deal & festive event management",
+      "Weekly KPI review covering GMV, conversion & return rates",
+    ],
+    process: defaultProcess("Flipkart Minutes channel"),
+    faqs: [
+      {
+        question: "Do we need an existing Flipkart seller account first?",
+        answer:
+          "In most cases existing Flipkart performance accelerates onboarding, though we guide both established sellers and new D2C brands through required documentation.",
+      },
+      {
+        question: "Will you handle Flipkart seller tickets and listing suppressions?",
+        answer:
+          "Yes. Resolving suppressed listings, catalog mismatches, and support tickets is part of our ongoing account management scope.",
+      },
+    ],
+    relatedSlugs: [
+      "flipkart-seller-account-management",
+      "zepto-account-management",
+      "amazon-minutes-now-account-management",
+    ],
+    icon: "shopping-cart",
+    seoTitle: "Flipkart Minutes Account Management Services in India",
+    seoDescription:
+      "Grow fast-delivery orders with Flipkart Minutes account management—catalog SEO, stock fill-rate monitoring, promotions, ads, and ticket resolution.",
+    seoKeywords: [
+      "Flipkart Minutes account management",
+      "Flipkart quick commerce agency",
+      "Flipkart Minutes onboarding India",
+    ],
+  },
+  {
+    slug: "nykaa-seller-account-management",
+    name: "Nykaa Seller Account Management",
+    shortName: "Nykaa Management",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Elevate beauty, skincare, and wellness brands across Nykaa.",
+    excerpt:
+      "Specialized Nykaa brand and seller management—onboarding, brand-store design, ingredient-rich cataloging, and sale-event execution.",
+    heroDescription:
+      "Stand out in India's leading beauty marketplace with Nykaa seller account management covering onboarding, compliance checks, rich product storytelling, brand-store curation, and Nykaa sale campaigns.",
+    overview:
+      "Beauty and personal-care shoppers compare ingredients, skin types, shades, routine steps, and verified reviews before adding to bag. We craft polished Nykaa product pages, A+ visual briefs, shade/variant mapping, Pink Sale participation plans, and targeted ad campaigns tailored to beauty buyer intent.",
+    problem:
+      "Incomplete ingredient details, mismatched shade swatches, and unplanned festive discounts weaken trust and leave beauty brands invisible during Nykaa's peak sale events.",
+    deliverables: [
+      "Nykaa seller/brand onboarding & product compliance checklist support",
+      "SEO-friendly titles, ingredient highlights, usage guides & variant mapping",
+      "Brand store layout planning & conversion-focused creative briefs",
+      "Pink Friday / seasonal sale planning & sponsored visibility setup",
+      "Inventory monitoring, review insights & return-reason analysis",
+    ],
+    process: defaultProcess("Nykaa seller account"),
+    faqs: [
+      {
+        question: "Do you help with beauty & personal care cataloging rules on Nykaa?",
+        answer:
+          "Yes. We structure titles, claims, HSN codes, shelf-life fields, shade swatches, and ingredient lists carefully to reduce rejection delays.",
+      },
+      {
+        question: "Can you prepare our brand for major Nykaa sale events?",
+        answer:
+          "Yes. We plan stock buildup, hero bundles, promo pricing, and ad budgets well ahead of major campaign calendars.",
+      },
+    ],
+    relatedSlugs: ["myntra-seller-account-management", "amazon-seller-account-management", "graphic-design"],
+    icon: "sparkles",
+    seoTitle: "Nykaa Seller Account Management Services for Beauty Brands",
+    seoDescription:
+      "Dedicated Nykaa seller account management for skincare, cosmetics, and wellness brands—onboarding, cataloging, shade mapping, sale planning, and ads.",
+    seoKeywords: [
+      "Nykaa seller account management",
+      "Nykaa brand onboarding services",
+      "beauty marketplace management India",
+    ],
+  },
+  {
+    slug: "myntra-seller-account-management",
+    name: "Myntra Seller Account Management",
+    shortName: "Myntra Management",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Optimize fashion cataloging, PLA ads, size charts, and EORS growth on Myntra.",
+    excerpt:
+      "Dedicated Myntra partner account management for apparel, footwear, and lifestyle brands scaling sales while cutting returns.",
+    heroDescription:
+      "Grow fashion revenue sustainably with Myntra seller account management—handling style onboarding, accurate size charts, Myntra PLA advertising, End of Reason Sale prep, and return-rate reduction.",
+    overview:
+      "Fashion marketplaces punish poor fit descriptions and sloppy tagging with steep return penalties. We structure clean Myntra style sheets, fabric/care metadata, visual sequencing, PLA bids, and seasonal discounting around sell-through and net margin after returns.",
+    problem:
+      "High size-mismatch returns, rejected catalog uploads, and broad ad targeting drain apparel profitability fast on Myntra.",
+    deliverables: [
+      "Myntra partner onboarding, brand authorization & style upload management",
+      "Attribute-complete fashion cataloging, fabric tags & accurate size charts",
+      "Myntra PLA & visibility campaign management with style-level ROI tracking",
+      "EORS / festive pricing strategy, hero collections & stock replenishment",
+      "Return-reason diagnostics, quality alerts & settlement reconciliation",
+    ],
+    process: defaultProcess("Myntra seller account"),
+    faqs: [
+      {
+        question: "How do you help lower return rates on Myntra?",
+        answer:
+          "We audit size-chart accuracy, fit descriptors, fabric transparency, and customer return comments so top-returning styles are corrected quickly.",
+      },
+      {
+        question: "Do you handle brand approval and style-sheet rejections?",
+        answer:
+          "Yes. We coordinate attribute corrections and compliance paperwork to get seasonal collections live faster.",
+      },
+    ],
+    relatedSlugs: ["nykaa-seller-account-management", "meesho-account-management", "flipkart-seller-account-management"],
+    icon: "shirt",
+    seoTitle: "Myntra Seller Account Management Services in India",
+    seoDescription:
+      "Scale fashion & lifestyle brands with Myntra seller account management—onboarding, style cataloging, Myntra PLA ads, EORS prep, and return reduction.",
+    seoKeywords: [
+      "Myntra seller account management",
+      "Myntra PLA ads agency",
+      "Myntra onboarding services India",
+    ],
+  },
+  {
+    slug: "meesho-account-management",
+    name: "Meesho Account Management",
+    shortName: "Meesho Management",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Build high-volume, margin-positive supplier sales on Meesho.",
+    excerpt:
+      "Complete Meesho supplier account management covering catalog uploads, pricing tiers, Meesho Ads, and claim recovery.",
+    heroDescription:
+      "Reach value-focused shoppers across Tier 2, Tier 3, and metro India with structured Meesho account management—handling catalog quality checks, Smart Pricing, Meesho Ads, RTO control, and payment reconciliation.",
+    overview:
+      "Success on Meesho comes from competitive landing prices, fast catalog approvals, disciplined shipping SLA scores, and careful control over RTO (return-to-origin) losses. We manage your Supplier Panel daily so your best SKUs stay visible and profitable at volume.",
+    problem:
+      "Uncontrolled RTO returns, wrong shipping-weight slabs, duplicate catalog blocks, and unmonitored ad spend quietly eat away supplier margins on Meesho.",
+    deliverables: [
+      "Meesho supplier registration, GST setup & catalog bulk uploads",
+      "Keyword-optimized titles, combo packs & competitive pricing benchmarks",
+      "Meesho Ads setup, CPC optimization & hero-SKU budget allocation",
+      "Shipping-slab verification, RTO/return claim filing & dispute tracking",
+      "Account health monitoring, SLA maintenance & weekly payout reports",
+    ],
+    process: defaultProcess("Meesho supplier account"),
+    faqs: [
+      {
+        question: "Do you handle Meesho wrong-return and payment claim tickets?",
+        answer:
+          "Yes. Tracking damaged/wrong-return claims, weight discrepancies, and missing settlements protects real cash flow.",
+      },
+      {
+        question: "Can Meesho work well for small and medium manufacturers?",
+        answer:
+          "Yes. With sharp combo pricing and low-return packaging, manufacturers and resellers can build strong pan-India order volume.",
+      },
+    ],
+    relatedSlugs: ["flipkart-seller-account-management", "amazon-seller-account-management", "myntra-seller-account-management"],
+    icon: "tag",
+    seoTitle: "Meesho Account Management Services | Supplier Growth Agency",
+    seoDescription:
+      "Expert Meesho supplier account management—catalog uploads, pricing optimization, Meesho Ads, RTO reduction, claim filing, and payout reconciliation.",
+    seoKeywords: [
+      "Meesho account management",
+      "Meesho supplier management services",
+      "Meesho ads management India",
+    ],
+  },
+  {
+    slug: "flipkart-seller-account-management",
+    name: "Flipkart Seller Account Management",
+    shortName: "Flipkart Management",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Scale rankings, F-Assured readiness, and ad ROI across Flipkart.",
+    excerpt:
+      "Full-stack Flipkart seller management—listing SEO, PLA/PCA ads, Big Billion Days planning, SPF claims, and account health.",
+    heroDescription:
+      "Drive steady orders and cleaner margins with Flipkart seller account management covering brand approval, listing optimization, Flipkart Ads, F-Assured/inventory planning, SPF claim recovery, and health monitoring.",
+    overview:
+      "Flipkart's algorithm rewards fast dispatch, crisp catalog attributes, smart pricing, and consistent conversion velocity. Our account managers handle daily Seller Hub operations—fixing suppressed listings, running profitable PLA campaigns, preparing festive sale stocks, and tracking every settlement deduction.",
+    problem:
+      "Delayed dispatches, neglected Seller Protection Fund (SPF) claims, weak keyword attributes, and unfocused ad spend stall rankings across competitive Flipkart categories.",
+    deliverables: [
+      "Flipkart seller onboarding, brand registry & listing/variation creation",
+      "Search-indexed titles, bullet specs, HSN & rich catalog optimization",
+      "Flipkart Ads (PLA/PCA) setup, bid adjustments & ACOS tracking",
+      "Big Billion Days / event planning, deals & stock replenishment alerts",
+      "SPF claim filing, ticket resolution & settlement reconciliation",
+    ],
+    process: defaultProcess("Flipkart seller account"),
+    faqs: [
+      {
+        question: "Do you handle Seller Protection Fund (SPF) claims and account suspensions?",
+        answer:
+          "Yes. We prepare supporting documentation for SPF claims, policy disputes, and account health recovery tickets.",
+      },
+      {
+        question: "Can you optimize existing Flipkart listings without losing reviews?",
+        answer:
+          "Yes. We refine titles, attributes, bullet points, and imagery on live FSNs carefully while preserving review history and ranking equity.",
+      },
+    ],
+    relatedSlugs: ["amazon-seller-account-management", "flipkart-minutes-account-management", "meesho-account-management"],
+    icon: "package-check",
+    featured: true,
+    seoTitle: "Flipkart Seller Account Management Services in India",
+    seoDescription:
+      "End-to-end Flipkart seller account management—onboarding, listing SEO, Flipkart Ads, SPF claims, Big Billion Days prep, and payout reconciliation.",
+    seoKeywords: [
+      "Flipkart seller account management",
+      "Flipkart account manager India",
+      "Flipkart ads management services",
+    ],
+  },
+  {
+    slug: "amazon-seller-account-management",
+    name: "Amazon Seller Account Management",
+    shortName: "Amazon Management",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Build profitable Buy Box share, A+ storefronts, and PPC growth on Amazon.",
+    excerpt:
+      "Complete Amazon India seller central management—SEO listings, A+ Content, Brand Store, FBA planning, Sponsored Ads, and reconciliation.",
+    heroDescription:
+      "Turn Amazon.in into a dependable revenue engine with end-to-end Amazon seller account management covering onboarding, Brand Registry, A+ Content, keyword-engineered listings, Sponsored PPC campaigns, and account-health protection.",
+    overview:
+      "Winning on Amazon requires tight coordination between retail SEO, conversion-focused A+ visuals, disciplined Sponsored Products/Brands PPC, Buy Box defense, and FBA inventory planning. We manage the full Seller Central lifecycle so you track real net profit rather than top-line ad spend.",
+    problem:
+      "High ACOS ad waste, suppressed ASINs, missing A+ storytelling, and sudden FBA stockouts cost Amazon sellers thousands in lost organic ranking every week.",
+    deliverables: [
+      "Seller Central onboarding, Brand Registry & category approval support",
+      "Keyword-researched titles, bullets, backend search terms & variations",
+      "A+ Content (EBC) & Brand Store layout briefs and uploads",
+      "Amazon PPC (Sponsored Products, Brands & Display) ACOS optimization",
+      "Account health monitoring, SAFE-T claims, FBA restock alerts & payout audits",
+    ],
+    process: defaultProcess("Amazon Seller Central account"),
+    faqs: [
+      {
+        question: "How do you manage Amazon PPC ACOS and organic rank together?",
+        answer:
+          "We separate discovery, exact-match ranking, and defensive brand campaigns—continuously harvesting converting search terms while pruning wasted spend.",
+      },
+      {
+        question: "Do you help with Amazon Brand Registry and A+ Content?",
+        answer:
+          "Yes. Once your trademark is active, we guide Brand Registry enrollment and build structured A+ modules and Storefront pages.",
+      },
+    ],
+    relatedSlugs: [
+      "amazon-minutes-now-account-management",
+      "flipkart-seller-account-management",
+      "ecommerce-development",
+    ],
+    icon: "badge-check",
+    featured: true,
+    seoTitle: "Amazon Seller Account Management Services in India",
+    seoDescription:
+      "Grow profitably on Amazon.in with full seller central management—listing SEO, Brand Registry, A+ Content, Amazon PPC, FBA planning, and SAFE-T claims.",
+    seoKeywords: [
+      "Amazon seller account management",
+      "Amazon account management Noida",
+      "Amazon PPC management India",
+      "Amazon Seller Central agency",
+    ],
+  },
+  {
+    slug: "government-tender-filing",
+    name: "Government Tender Filing",
+    shortName: "Govt Tender Filing",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Accurate, deadline-ready preparation and submission for Indian government tenders.",
+    excerpt:
+      "End-to-end support for central, state, and PSU e-tender discovery, eligibility checks, document compilation, and online bid filing.",
+    heroDescription:
+      "Reduce technical disqualifications and missed bid windows with professional Government Tender Filing support—covering tender tracking, BOQ preparation, DSC coordination, technical/financial bid compilation, and portal submission.",
+    overview:
+      "Public procurement bids across CPPP, state e-procurement portals, railways, and PSUs demand exact adherence to annexures, turnover certificates, EMD rules, and formatting checklists. Our tender specialists verify eligibility before you invest effort, prepare clean compliant dossiers, and guide timely online submission.",
+    problem:
+      "A single missing signature, outdated certificate, incorrect BOQ entry, or last-hour portal upload snag can disqualify an otherwise strong, competitive bid.",
+    deliverables: [
+      "Relevant tender discovery & eligibility screening across central/state portals",
+      "Document checklist review (GST, PAN, MSME/Udyam, turnover, work orders)",
+      "Technical bid annexures, affidavits & compliance dossier compilation",
+      "BOQ & financial-bid verification support prior to lock-in",
+      "Guided online submission, corrigendum tracking & bid-status follow-up",
+    ],
+    process: defaultProcess("government tender bid"),
+    faqs: [
+      {
+        question: "Which portals do you support for government tender filing?",
+        answer:
+          "We assist across CPPP (eprocure.gov.in), state e-procurement portals, PSU portals, and GeM—confirming exact portal requirements during discovery.",
+      },
+      {
+        question: "Do you guarantee winning a government tender?",
+        answer:
+          "No agency can guarantee an award—final selection depends on buyer evaluation, eligibility, and L1/QCBS scoring. We ensure your bid is accurate, complete, and submitted on time.",
+      },
+    ],
+    relatedSlugs: ["gem-tender-filing", "b2b-portal-development", "crm-development"],
+    icon: "landmark",
+    featured: true,
+    seoTitle: "Government Tender Filing Services in Noida & India",
+    seoDescription:
+      "Compliant Government e-Tender filing services—CPPP & state portal discovery, eligibility screening, technical/financial bid preparation, and timely submission.",
+    seoKeywords: [
+      "government tender filing services",
+      "e-tender filing agency Noida",
+      "CPPP tender consultancy India",
+      "government bid management",
+    ],
+  },
+  {
+    slug: "gem-tender-filing",
+    name: "GeM Tender Filing",
+    shortName: "GeM Tender Filing",
+    group: "marketplace",
+    legacyUrls: [],
+    tagline: "Structured GeM registration, catalog listing, and bid submission support.",
+    excerpt:
+      "Dedicated Government e-Marketplace (GeM) support covering seller profile setup, OEM/catalog approval, bid participation, and RA handling.",
+    heroDescription:
+      "Sell products and services to government departments confidently with GeM Tender Filing support—from seller registration and catalog validation to active bid tracking, BOQ preparation, and compliant participation.",
+    overview:
+      "The Government e-Marketplace (GeM) unlocks procurement demand across ministries, defense units, municipalities, and public institutions. Succeeding on GeM requires clean vendor assessment paperwork, accurate HSN/specification mapping, catalog approvals, fast corrigendum checks, and disciplined bid pricing.",
+    problem:
+      "Rejected catalogs, incomplete technical specifications, missed clarifications, or incorrect OEM authorization uploads block businesses from participating in profitable GeM bids.",
+    deliverables: [
+      "GeM seller registration, profile verification & MSME/Make-in-India tagging",
+      "Product & service catalog listing with accurate specifications & HSN codes",
+      "OEM panel / reseller authorization & vendor-assessment guidance",
+      "Daily GeM bid alerts, eligibility audits & complete bid submission",
+      "Reverse Auction (RA) readiness & clarification/representation drafting support",
+    ],
+    process: defaultProcess("GeM portal registration and bid"),
+    faqs: [
+      {
+        question: "Can you help with both GeM seller registration and ongoing bid filing?",
+        answer:
+          "Yes. We handle initial registration and catalog approvals as well as ongoing tender discovery, bid participation, and Reverse Auction support.",
+      },
+      {
+        question: "What basic documents are usually required for GeM?",
+        answer:
+          "Typically GST registration, PAN, Aadhaar-linked mobile for e-sign, bank details, MSME/Udyam certificate (if eligible), ITR/turnover proofs, and product/OEM authorization letters.",
+      },
+    ],
+    relatedSlugs: ["government-tender-filing", "b2b-portal-development", "custom-crm-development"],
+    icon: "file-check-2",
+    featured: true,
+    seoTitle: "GeM Tender Filing & Registration Services in India",
+    seoDescription:
+      "Professional GeM portal registration, catalog listing, OEM authorization, GeM tender filing, and Reverse Auction support for businesses across India.",
+    seoKeywords: [
+      "GeM tender filing services",
+      "GeM registration consultancy Noida",
+      "GeM bid participation agency India",
+      "Government e-Marketplace services",
+    ],
   },
 ];
 

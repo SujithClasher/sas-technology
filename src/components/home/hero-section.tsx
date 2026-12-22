@@ -12,7 +12,12 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getTelUrl, getWhatsAppUrl, SITE } from "@/data/site";
+import {
+  DEFAULT_CONTACT_SETTINGS,
+  getTelUrl,
+  getWhatsAppUrl,
+  type ContactSettings,
+} from "@/data/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -224,7 +229,13 @@ function IllustrativeDashboard() {
   );
 }
 
-export function HeroSection() {
+export function HeroSection({
+  contact = DEFAULT_CONTACT_SETTINGS,
+  serviceCount = 40,
+}: {
+  contact?: ContactSettings;
+  serviceCount?: number;
+}) {
   return (
     <section className="relative overflow-hidden bg-[#070F24] pb-20 pt-[124px] text-white sm:pb-24 sm:pt-[136px] lg:pb-28 lg:pt-[152px]">
       {/* Animated gradient mesh orbs */}
@@ -258,7 +269,7 @@ export function HeroSection() {
             >
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[12px] font-medium text-[#DCE2F5] backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-[#FF6B2C]" aria-hidden="true" />
-                Sector 63, Noida &middot; Digital Marketing &amp; Web Agency
+                {contact.address.street}, {contact.address.city} &middot; Full-Service Digital Agency
               </span>
             </motion.div>
 
@@ -280,7 +291,7 @@ export function HeroSection() {
               transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
               className="mt-6 max-w-xl text-[16px] leading-[1.7] text-[#B8C2D9] sm:text-[18px]"
             >
-              Sas It Technology unites SEO, paid advertising, custom web development, and UI/UX design under one roof—turning search traffic and ad clicks into qualified business inquiries.
+              {contact.name} unites SEO, paid advertising, app &amp; web development, custom CRM, quick-commerce/marketplace management, and GeM tender filing—each with dedicated strategy and reporting.
             </motion.p>
 
             {/* Primary 2 CTAs */}
@@ -291,13 +302,13 @@ export function HeroSection() {
               className="mt-8 flex flex-wrap items-center gap-3.5"
             >
               <Button asChild size="xl" variant="cta">
-                <Link href="/#lead-form">
-                  Get a Free Consultation
+                <Link href="/contact">
+                  Free Consultation
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
               <Button asChild size="xl" variant="outlineDark">
-                <Link href="/#work">View Selected Work</Link>
+                <Link href="/work">Our Works</Link>
               </Button>
             </motion.div>
 
@@ -309,16 +320,16 @@ export function HeroSection() {
               className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-[13px] text-[#A8B2CA]"
             >
               <a
-                href={getTelUrl()}
+                href={getTelUrl(contact)}
                 className="font-medium text-[#E2E7F7] transition hover:text-[#FF8A56]"
               >
-                Call {SITE.phoneDisplay}
+                Call {contact.phoneDisplay}
               </a>
               <span aria-hidden="true" className="hidden text-white/25 sm:inline">
                 &bull;
               </span>
               <a
-                href={getWhatsAppUrl()}
+                href={getWhatsAppUrl(undefined, contact)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-[#E2E7F7] transition hover:text-[#86EFAC]"
@@ -328,7 +339,7 @@ export function HeroSection() {
               <span aria-hidden="true" className="hidden text-white/25 sm:inline">
                 &bull;
               </span>
-              <span>27 services across Marketing, Dev &amp; Design</span>
+              <span>{serviceCount} dedicated services across 5 divisions</span>
             </motion.div>
           </div>
 

@@ -1,8 +1,9 @@
 import { renderOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
-import { WORK_PROJECTS } from "@/data/work";
+import { getProjectBySlug } from "@/lib/cms-store";
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
+export const dynamic = "force-dynamic";
 
 export default async function OpenGraphImage({
   params,
@@ -10,7 +11,7 @@ export default async function OpenGraphImage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = WORK_PROJECTS.find((p) => p.slug === slug);
+  const project = await getProjectBySlug(slug);
   if (!project) {
     return renderOgImage({
       eyebrow: "Case Study",

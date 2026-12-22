@@ -1,12 +1,45 @@
+export interface SocialLink {
+  label: string;
+  href: string;
+}
+
+export interface ContactSettings {
+  name: string;
+  legalName: string;
+  tagline: string;
+  url: string;
+  email: string;
+  phoneDisplay: string;
+  phoneE164: string;
+  whatsappMessage: string;
+  businessHours: string;
+  address: {
+    street: string;
+    city: string;
+    region: string;
+    postalCode: string;
+    country: string;
+    full: string;
+  };
+  geo: {
+    lat: number;
+    lng: number;
+    mapEmbedUrl: string;
+    googleMapsSearchUrl: string;
+  };
+  socials: SocialLink[];
+}
+
 export const SITE = {
   name: "Sas It Technology",
   legalName: "Sas It Technology",
-  tagline: "Digital Marketing & Web Development Agency in Sector 63, Noida",
+  tagline: "Digital Marketing, Development, CRM & Marketplace Agency in Sector 63, Noida",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://sasittechnology.com",
   email: "sasittechnology@gmail.com",
-  phoneDisplay: "+91 8168207399",
+  phoneDisplay: "+91 816-8207-399",
   phoneE164: "+918168207399",
   whatsappMessage: "Hello! I contacted you through the Sas It Technology website.",
+  businessHours: "Mon – Sat, 10:00 AM – 7:00 PM IST",
   address: {
     street: "Sector 63",
     city: "Noida",
@@ -35,16 +68,35 @@ export const SITE = {
     offWhite: "#F7F8FA",
   },
   // Social profiles on the previous site were empty "#" placeholders [CONFIRM]
-  socials: [] as { label: string; href: string }[],
+  socials: [] as SocialLink[],
 } as const;
 
-export function getWhatsAppUrl(customMessage?: string) {
-  const msg = encodeURIComponent(customMessage || SITE.whatsappMessage);
-  return `https://wa.me/${SITE.phoneE164.replace(/\D/g, "")}?text=${msg}`;
+export const DEFAULT_CONTACT_SETTINGS: ContactSettings = {
+  name: SITE.name,
+  legalName: SITE.legalName,
+  tagline: SITE.tagline,
+  url: SITE.url,
+  email: SITE.email,
+  phoneDisplay: SITE.phoneDisplay,
+  phoneE164: SITE.phoneE164,
+  whatsappMessage: SITE.whatsappMessage,
+  businessHours: SITE.businessHours,
+  address: { ...SITE.address },
+  geo: { ...SITE.geo },
+  socials: [],
+};
+
+export function getWhatsAppUrl(
+  customMessage?: string,
+  contact: Pick<ContactSettings, "phoneE164" | "whatsappMessage"> = SITE
+) {
+  const msg = encodeURIComponent(customMessage || contact.whatsappMessage);
+  return `https://wa.me/${contact.phoneE164.replace(/\D/g, "")}?text=${msg}`;
 }
 
-export function getTelUrl() {
-  return `tel:${SITE.phoneE164}`;
+export function getTelUrl(contact: Pick<ContactSettings, "phoneE164"> = SITE) {
+  const cleaned = contact.phoneE164.replace(/[^\d+]/g, "");
+  return `tel:${cleaned || SITE.phoneE164}`;
 }
 
 export interface ClientLogo {

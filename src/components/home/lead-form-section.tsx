@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
@@ -16,67 +17,91 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/form-controls";
 import { Reveal } from "@/components/motion/reveal";
-import { getServicesByGroup, SERVICE_GROUPS } from "@/data/services";
-import { getTelUrl, getWhatsAppUrl, SITE } from "@/data/site";
+import {
+  SERVICE_GROUP_ORDER,
+  SERVICE_GROUPS,
+  type ServiceItem,
+} from "@/data/services";
+import {
+  DEFAULT_CONTACT_SETTINGS,
+  getTelUrl,
+  getWhatsAppUrl,
+  type ContactSettings,
+} from "@/data/site";
 import { leadSchema, type LeadFormInput } from "@/lib/validation";
 
-type Status = "idle" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "error";
 
-const INITIAL_VALUES: LeadFormInput = {
-  name: "",
-  phone: "",
-  email: "",
-  service: "SEO Services",
-  message: "",
-  website: "",
-};
+export function LeadFormSection({
+  services,
+  contact = DEFAULT_CONTACT_SETTINGS,
+  defaultService,
+  source = "Website Consultation Form",
+}: {
+  services: ServiceItem[];
+  contact?: ContactSettings;
+  defaultService?: string;
+  source?: string;
+}) {
+  const initialService =
+    defaultService && services.some((s) => s.name === defaultService)
+      ? defaultService
+      : services.find((s) => s.slug === "seo-services")?.name ??
+        services[0]?.name ??
+        "Digital Marketing";
 
-function formatInquiryText(data: LeadFormInput) {
-  return [
-    SITE.whatsappMessage,
-    "",
-    `Name: ${data.name}`,
-    `Phone: ${data.phone}`,
-    `Email: ${data.email}`,
-    `Service: ${data.service}`,
-    "",
-    `Project Details:`,
-    data.message,
-  ].join("\n");
-}
+  const initialValues: LeadFormInput = {
+    name: "",
+    phone: "",
+    email: "",
+    service: initialService,
+    message: "",
+    source,
+    website: "",
+  };
 
-function buildMailtoUrl(data: LeadFormInput) {
-  const subject = encodeURIComponent(`New Website Inquiry — ${data.service} (${data.name})`);
-  const body = encodeURIComponent(formatInquiryText(data));
-  return `mailto:${SITE.email}?subject=${subject}&body=${body}`;
-}
-
-export function LeadFormSection() {
-  const [values, setValues] = useState<LeadFormInput>(INITIAL_VALUES);
+  const [values, setValues] = useState<LeadFormInput>(initialValues);
   const [submitted, setSubmitted] = useState<LeadFormInput | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const marketingServices = getServicesByGroup("marketing");
-  const devServices = getServicesByGroup("development");
-  const designServices = getServicesByGroup("design");
+  function formatInquiryText(data: LeadFormInput) {
+    return [
+      contact.whatsappMessage,
+      "",
+      `Name: ${data.name}`,
+      `Phone: ${data.phone}`,
+      `Email: ${data.email}`,
+      `Service: ${data.service}`,
+      "",
+      "Project Details:",
+      data.message,
+    ].join("\n");
+  }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function buildMailtoUrl(data: LeadFormInput) {
+    const subject = encodeURIComponent(
+      `New Website Inquiry — ${data.service} (${data.name})`
+    );
+    const body = encodeURIComponent(formatInquiryText(data));
+    return `mailto:${contact.email}?subject=${subject}&body=${body}`;
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setFieldErrors({});
     setFeedback("");
 
-    // Honeypot check — silently ignore automated submissions
     if (values.website && values.website.trim().length > 0) {
       setSubmitted(values);
       setStatus("success");
-      setFeedback("Thank you. Your inquiry has been prepared.");
+      setFeedback("Thank you. Your consultation request has been received.");
       return;
     }
 
-    const parsed = leadSchema.safeParse(values);
+    const parsed = leadSchema.safeParse({ ...values, source });
     if (!parsed.success) {
       const nextErrors: Record<string, string> = {};
       for (const issue of parsed.error.issues) {
@@ -89,15 +114,35 @@ export function LeadFormSection() {
       return;
     }
 
-    setSubmitted(parsed.data);
-    setStatus("success");
-    setFeedback(
-      `Your inquiry is ready! Your email app should open addressed to ${SITE.email} — or send it directly on WhatsApp below.`
-    );
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
 
-    // Trigger client-side email draft (zero API / server needed)
-    const mailtoUrl = buildMailtoUrl(parsed.data);
-    window.location.href = mailtoUrl;
+      const payload = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setStatus("error");
+        setFeedback(
+          payload.error ||
+            "Could not save your inquiry right now. Please try WhatsApp or email."
+        );
+        return;
+      }
+
+      setSubmitted(parsed.data);
+      setStatus("success");
+      setFeedback(
+        `Thank you! Your inquiry has been saved for our team. You can also send it directly on WhatsApp or email ${contact.email} for an immediate reply.`
+      );
+    } catch {
+      setStatus("error");
+      setFeedback(
+        "Network error while saving your inquiry. Please reach us directly on WhatsApp or email below."
+      );
+    }
   }
 
   async function handleCopy() {
@@ -118,29 +163,29 @@ export function LeadFormSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Direct Info + Sector 63 Noida Map */}
+          {/* Left Direct Info + Map */}
           <Reveal className="flex flex-col justify-between gap-8 lg:col-span-5">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
-                Start a Conversation
+                Free Consultation
               </p>
               <h2 className="mt-3 font-heading text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B102D]">
                 Tell us what you want to grow or rebuild.
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-[#4B5568]">
-                Every inquiry opens straight to{" "}
+                Every request is logged directly for our team and can be followed up immediately via{" "}
                 <a
-                  href={`mailto:${SITE.email}`}
+                  href={`mailto:${contact.email}`}
                   className="font-semibold text-[#4F2FDA] underline underline-offset-4 hover:text-[#FF6B2C]"
                 >
-                  {SITE.email}
+                  {contact.email}
                 </a>
-                . Prefer a faster chat? Call or message us on WhatsApp.
+                , phone, or WhatsApp.
               </p>
 
               <div className="mt-7 space-y-3">
                 <a
-                  href={getTelUrl()}
+                  href={getTelUrl(contact)}
                   className="flex items-center gap-4 rounded-[18px] border border-[#E4E7F0] bg-[#F7F8FA] p-4 transition hover:border-[#4F2FDA]/35 hover:bg-white"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FF6B2C]/15 text-[#C2410C]">
@@ -149,13 +194,13 @@ export function LeadFormSection() {
                   <div>
                     <p className="text-[12px] font-medium text-[#525B6F]">Phone</p>
                     <p className="font-heading text-[16px] font-bold text-[#0B102D]">
-                      {SITE.phoneDisplay}
+                      {contact.phoneDisplay}
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href={`mailto:${SITE.email}`}
+                  href={`mailto:${contact.email}`}
                   className="flex items-center gap-4 rounded-[18px] border border-[#E4E7F0] bg-[#F7F8FA] p-4 transition hover:border-[#4F2FDA]/35 hover:bg-white"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#4F2FDA]/12 text-[#4F2FDA]">
@@ -164,7 +209,7 @@ export function LeadFormSection() {
                   <div className="min-w-0">
                     <p className="text-[12px] font-medium text-[#525B6F]">Email</p>
                     <p className="truncate font-heading text-[16px] font-bold text-[#0B102D]">
-                      {SITE.email}
+                      {contact.email}
                     </p>
                   </div>
                 </a>
@@ -174,9 +219,11 @@ export function LeadFormSection() {
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-[12px] font-medium text-[#525B6F]">Office</p>
+                    <p className="text-[12px] font-medium text-[#525B6F]">
+                      Office &middot; {contact.businessHours}
+                    </p>
                     <p className="font-heading text-[16px] font-bold text-[#0B102D]">
-                      {SITE.address.full}
+                      {contact.address.full}
                     </p>
                   </div>
                 </div>
@@ -185,7 +232,7 @@ export function LeadFormSection() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <Button asChild variant="outlineLight" size="default">
                   <a
-                    href={getWhatsAppUrl()}
+                    href={getWhatsAppUrl(undefined, contact)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -195,7 +242,7 @@ export function LeadFormSection() {
                 </Button>
                 <Button asChild variant="outlineLight" size="default">
                   <a
-                    href={SITE.geo.googleMapsSearchUrl}
+                    href={contact.geo.googleMapsSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -206,20 +253,19 @@ export function LeadFormSection() {
               </div>
             </div>
 
-            {/* Accurate Sector 63, Noida Map */}
             <div className="relative isolate overflow-hidden rounded-[22px] border border-[#E4E7F0] bg-[#E8ECF4]">
               <iframe
-                title="Map showing Sector 63, Noida, Uttar Pradesh"
-                src={SITE.geo.mapEmbedUrl}
+                title={`Map showing ${contact.address.full}`}
+                src={contact.geo.mapEmbedUrl}
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
                 className="relative z-10 block h-[240px] w-full border-0 bg-[#E8ECF4]"
               />
               <div className="relative z-10 flex items-center justify-between gap-2 border-t border-[#E4E7F0] bg-[#F7F8FA] px-4 py-2.5 text-[11.5px] text-[#525B6F]">
-                <span>Sector 63, Noida area pin [CONFIRM exact building]</span>
+                <span>{contact.address.street}, {contact.address.city}</span>
                 <a
-                  href={SITE.geo.googleMapsSearchUrl}
+                  href={contact.geo.googleMapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="shrink-0 font-semibold text-[#4F2FDA] hover:underline"
@@ -239,7 +285,7 @@ export function LeadFormSection() {
                     <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                   </span>
                   <h3 className="mt-5 font-heading text-2xl font-bold text-[#0B102D]">
-                    Inquiry ready to send
+                    Consultation request received
                   </h3>
                   <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-[#4B5568]">
                     {feedback}
@@ -247,7 +293,7 @@ export function LeadFormSection() {
                   <div className="mt-7 flex flex-wrap justify-center gap-3">
                     <Button asChild variant="cta" size="lg">
                       <a
-                        href={getWhatsAppUrl(formatInquiryText(submitted))}
+                        href={getWhatsAppUrl(formatInquiryText(submitted), contact)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -281,7 +327,7 @@ export function LeadFormSection() {
                       setStatus("idle");
                       setFeedback("");
                       setSubmitted(null);
-                      setValues(INITIAL_VALUES);
+                      setValues(initialValues);
                     }}
                     className="mt-6 text-[13px] font-semibold text-[#4F2FDA] underline underline-offset-4 hover:text-[#C2410C] cursor-pointer"
                   >
@@ -292,10 +338,10 @@ export function LeadFormSection() {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div>
                     <h3 className="font-heading text-2xl font-bold text-[#0B102D]">
-                      Request a free project consultation
+                      Request a Free Consultation
                     </h3>
                     <p className="mt-1.5 text-[14px] text-[#525B6F]">
-                      Fill in your details—your inquiry opens ready to send via email or WhatsApp.
+                      Share your goals and service needed—we save your request directly and respond promptly.
                     </p>
                   </div>
 
@@ -399,27 +445,19 @@ export function LeadFormSection() {
                         className="flex h-12 w-full rounded-[14px] border border-[#D8DDE9] bg-white px-4 text-[15px] text-[#0B102D] transition-colors focus:border-[#4F2FDA] focus:outline-none focus:ring-4 focus:ring-[#4F2FDA]/12"
                         required
                       >
-                        <optgroup label={SERVICE_GROUPS.marketing.label}>
-                          {marketingServices.map((s) => (
-                            <option key={s.slug} value={s.name}>
-                              {s.name}
-                            </option>
-                          ))}
-                        </optgroup>
-                        <optgroup label={SERVICE_GROUPS.development.label}>
-                          {devServices.map((s) => (
-                            <option key={s.slug} value={s.name}>
-                              {s.name}
-                            </option>
-                          ))}
-                        </optgroup>
-                        <optgroup label={SERVICE_GROUPS.design.label}>
-                          {designServices.map((s) => (
-                            <option key={s.slug} value={s.name}>
-                              {s.name}
-                            </option>
-                          ))}
-                        </optgroup>
+                        {SERVICE_GROUP_ORDER.map((groupId) => {
+                          const groupServices = services.filter((s) => s.group === groupId);
+                          if (groupServices.length === 0) return null;
+                          return (
+                            <optgroup key={groupId} label={SERVICE_GROUPS[groupId].label}>
+                              {groupServices.map((s) => (
+                                <option key={s.slug} value={s.name}>
+                                  {s.name}
+                                </option>
+                              ))}
+                            </optgroup>
+                          );
+                        })}
                       </select>
                       {fieldErrors.service && (
                         <p className="text-[12.5px] font-medium text-red-700">
@@ -434,7 +472,7 @@ export function LeadFormSection() {
                     <Textarea
                       id="lead-message"
                       name="message"
-                      placeholder="Share your website URL (if any), goals, and rough timeline..."
+                      placeholder="Share your website/store URL, marketplace platform, tender timeline, or goals..."
                       value={values.message}
                       aria-invalid={Boolean(fieldErrors.message)}
                       onChange={(e) =>
@@ -458,7 +496,7 @@ export function LeadFormSection() {
                       <div>
                         <p>{feedback}</p>
                         <a
-                          href={getWhatsAppUrl()}
+                          href={getWhatsAppUrl(undefined, contact)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="mt-1 inline-block font-semibold underline underline-offset-2"
@@ -474,13 +512,23 @@ export function LeadFormSection() {
                       type="submit"
                       variant="cta"
                       size="xl"
-                      className="sm:min-w-[220px]"
+                      disabled={status === "submitting"}
+                      className="sm:min-w-[230px]"
                     >
-                      Send Inquiry
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      {status === "submitting" ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          Submitting...
+                        </>
+                      ) : (
+                        <>
+                          Request Consultation
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </>
+                      )}
                     </Button>
                     <p className="text-[12px] text-[#525B6F]">
-                      Opens email to {SITE.email} or WhatsApp.
+                      Direct response via {contact.phoneDisplay} or email.
                     </p>
                   </div>
                 </form>

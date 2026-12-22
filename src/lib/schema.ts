@@ -1,30 +1,31 @@
-import { SITE } from "@/data/site";
+import { DEFAULT_CONTACT_SETTINGS, type ContactSettings } from "@/data/site";
 import { HOME_FAQS } from "@/data/home";
 import type { ServiceItem } from "@/data/services";
 
-export function getLocalBusinessSchema() {
+export function getLocalBusinessSchema(contact: ContactSettings = DEFAULT_CONTACT_SETTINGS) {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: SITE.name,
-    url: SITE.url,
-    logo: `${SITE.url}/images/brand/sas-it-logo.png`,
-    image: `${SITE.url}/images/brand/sas-it-logo.png`,
-    telephone: SITE.phoneE164,
-    email: SITE.email,
+    name: contact.name,
+    url: contact.url,
+    logo: `${contact.url}/images/brand/sas-it-logo.png`,
+    image: `${contact.url}/images/brand/sas-it-logo.png`,
+    telephone: contact.phoneE164,
+    email: contact.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: SITE.address.street,
-      addressLocality: SITE.address.city,
-      addressRegion: SITE.address.region,
-      postalCode: SITE.address.postalCode,
-      addressCountry: SITE.address.country,
+      streetAddress: contact.address.street,
+      addressLocality: contact.address.city,
+      addressRegion: contact.address.region,
+      postalCode: contact.address.postalCode,
+      addressCountry: contact.address.country,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: SITE.geo.lat,
-      longitude: SITE.geo.lng,
+      latitude: contact.geo.lat,
+      longitude: contact.geo.lng,
     },
+    sameAs: contact.socials.map((s) => s.href),
     areaServed: ["Noida", "Delhi NCR", "India"],
     priceRange: "$$",
   };
@@ -45,25 +46,30 @@ export function getHomeFaqSchema() {
   };
 }
 
-export function getServiceSchema(service: ServiceItem) {
+export function getServiceSchema(
+  service: ServiceItem,
+  contact: ContactSettings = DEFAULT_CONTACT_SETTINGS
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.name,
-    description: service.heroDescription,
+    description: service.seoDescription || service.heroDescription,
     serviceType: service.name,
+    url: `${contact.url}/services/${service.slug}`,
     provider: {
       "@type": "LocalBusiness",
-      name: SITE.name,
-      url: SITE.url,
-      telephone: SITE.phoneE164,
+      name: contact.name,
+      url: contact.url,
+      telephone: contact.phoneE164,
+      email: contact.email,
       address: {
         "@type": "PostalAddress",
-        streetAddress: SITE.address.street,
-        addressLocality: SITE.address.city,
-        addressRegion: SITE.address.region,
-        postalCode: SITE.address.postalCode,
-        addressCountry: SITE.address.country,
+        streetAddress: contact.address.street,
+        addressLocality: contact.address.city,
+        addressRegion: contact.address.region,
+        postalCode: contact.address.postalCode,
+        addressCountry: contact.address.country,
       },
     },
     areaServed: ["Noida", "Delhi NCR", "India"],

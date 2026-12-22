@@ -96,32 +96,32 @@ export const HOME_FAQS = [
   {
     question: "What services does Sas It Technology provide?",
     answer:
-      "We offer 27 focused services across three groups: Digital Marketing (SEO, PPC, Google Ads, SMM, SMO, Content Marketing, ORM, Performance Marketing), Web & App Development (Next.js/React/PHP websites, WordPress, CMS, E-Commerce, Magento, B2B/B2C portals, mobile apps), and UI/UX & Brand Design.",
+      "We offer 40 dedicated services across five groups: Digital Marketing (SEO, Content, PPC, SMM, SMO, Google Ads, ORM, Performance Marketing), App & Web Development (App, WordPress, PHP, CMS, E-Commerce, Magento, B2C/B2B Portals), Website Design Package, CRM Development (Standard & Custom CRM), and Marketplace & Tender Account Management (Swiggy, Zomato, Zepto, Amazon Now, Flipkart Minutes, Nykaa, Myntra, Meesho, Flipkart, Amazon, Government & GeM Tender Filing).",
   },
   {
     question: "Where are you located and who do you work with?",
     answer:
-      "Our team operates from Sector 63, Noida, Uttar Pradesh. We partner with startups, local service businesses, e-commerce brands, nonprofits, and B2B organizations across Delhi NCR and beyond.",
+      "Our team operates from Sector 63, Noida, Uttar Pradesh. We partner with startups, D2C brands, restaurants, quick-commerce sellers, local service businesses, nonprofits, and B2B organizations across Delhi NCR and India.",
+  },
+  {
+    question: "Do you manage marketplace, quick-commerce, and GeM tender accounts end-to-end?",
+    answer:
+      "Yes. We support restaurant onboarding and catalog growth on Swiggy and Zomato, quick-commerce listings on Zepto, Amazon Minutes / Amazon Now, and Flipkart Minutes, seller management on Amazon, Flipkart, Meesho, Myntra, and Nykaa, as well as Government and GeM Tender Filing.",
   },
   {
     question: "How do project pricing and timelines work?",
     answer:
-      "Because scope varies sharply between a focused landing page, a full multi-page rebuild, or ongoing monthly SEO/ads, we send a written scope and quote after a brief discovery call rather than using generic template pricing.",
+      "Because scope varies sharply between a focused landing page, a custom CRM build, marketplace account management, or tender filing, we send a written scope and quote after a free consultation rather than using generic template pricing.",
   },
   {
     question: "Will our existing Google rankings be protected during a redesign?",
     answer:
-      "Yes. Every redesign includes a full URL audit and permanent redirects (308/301) for every legacy .php and .html URL—including misspelled URLs—alongside updated sitemap.xml, robots.ts, canonical metadata, and schema markup.",
+      "Yes. Every redesign includes a full URL audit and permanent redirects (308/301) for every legacy .php and .html URL—including misspelled URLs—alongside updated sitemap.xml, robots.ts, canonical metadata, and structured schema markup.",
   },
   {
     question: "How quickly can we speak with someone about a new project?",
     answer:
-      "Submit the lead form below, call us on +91 8168207399, or tap the WhatsApp button to message us directly with your goals.",
-  },
-  {
-    question: "Are the metrics in the hero dashboard real client results?",
-    answer:
-      "No—the hero dashboard visual is explicitly labelled 'Illustrative' to show the type of reporting layout and channel metrics we track. We never publish unverified client numbers or fabricated ROI figures.",
+      "Submit the Free Consultation form below, call us on +91 816-8207-399, or tap the WhatsApp button to message us directly with your goals.",
   },
 ] as const;
 

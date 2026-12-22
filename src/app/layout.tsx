@@ -6,8 +6,11 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { FloatingActions } from "@/components/layout/floating-actions";
 import { SITE } from "@/data/site";
+import { getStore } from "@/lib/cms-store";
 import { getLocalBusinessSchema } from "@/lib/schema";
 import "./globals.css";
+
+export const dynamic = "force-dynamic";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -29,47 +32,57 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
-  title: {
-    default: "Sas It Technology — Digital Marketing & Web Development Agency, Noida",
-    template: "%s | Sas It Technology",
-  },
-  description:
-    "Sas It Technology is a Sector 63, Noida agency delivering SEO, paid marketing, custom web & app development, and UI/UX design built to generate qualified leads.",
-  alternates: {
-    canonical: "/",
-  },
-  verification: {
-    google: SITE.googleVerification,
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: SITE.url,
-    siteName: SITE.name,
-    title: "Sas It Technology — Digital Marketing & Web Development Agency",
-    description:
-      "SEO, Google Ads, custom websites, e-commerce, and UI/UX design from Sector 63, Noida.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sas It Technology — Digital Marketing & Web Development Agency",
-    description:
-      "SEO, Google Ads, custom websites, e-commerce, and UI/UX design from Sector 63, Noida.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { contact, services } = await getStore();
+  let metadataBase: URL;
+  try {
+    metadataBase = new URL(contact.url || SITE.url);
+  } catch {
+    metadataBase = new URL(SITE.url);
+  }
 
-export default function RootLayout({
+  return {
+    metadataBase,
+    title: {
+      default: `${contact.name} — Digital Marketing, Development, CRM & Marketplace Agency`,
+      template: `%s | ${contact.name}`,
+    },
+    description: `${contact.name} in ${contact.address.full} delivers ${services.length} SEO-ready services across digital marketing, app & web development, website design, custom CRM, quick-commerce/marketplace management, and GeM tender filing.`,
+    alternates: {
+      canonical: "/",
+    },
+    verification: {
+      google: SITE.googleVerification,
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      url: contact.url,
+      siteName: contact.name,
+      title: `${contact.name} — Digital Marketing, Development & Marketplace Agency`,
+      description:
+        "SEO, Google Ads, web & app development, custom CRM, Swiggy/Zomato/Zepto/Amazon/Flipkart account management, and Government/GeM tender filing.",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${contact.name} — Digital Marketing, Development & Marketplace Agency`,
+      description:
+        "SEO, Google Ads, web & app development, custom CRM, marketplace management, and GeM tender filing.",
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const localBusiness = getLocalBusinessSchema();
+  const { services, contact } = await getStore();
+  const localBusiness = getLocalBusinessSchema(contact);
 
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
@@ -79,10 +92,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
         />
         <MotionProvider>
-          <SiteHeader />
+          <SiteHeader services={services} contact={contact} />
           <main id="main-content">{children}</main>
-          <SiteFooter />
-          <FloatingActions />
+          <SiteFooter services={services} contact={contact} />
+          <FloatingActions contact={contact} />
         </MotionProvider>
         {process.env.VERCEL === "1" && <Analytics />}
       </body>

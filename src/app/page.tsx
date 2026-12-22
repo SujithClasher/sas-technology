@@ -7,9 +7,13 @@ import { WhyUsSection } from "@/components/home/why-us-section";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { LeadFormSection } from "@/components/home/lead-form-section";
+import { getStore } from "@/lib/cms-store";
 import { getHomeFaqSchema } from "@/lib/schema";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const { services, projects, contact } = await getStore();
   const faqSchema = getHomeFaqSchema();
 
   return (
@@ -18,15 +22,15 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <HeroSection />
+      <HeroSection contact={contact} serviceCount={services.length} />
       <ClientLogosSection />
-      <ServicesBentoSection />
-      <SelectedWorkSection />
+      <ServicesBentoSection services={services} />
+      <SelectedWorkSection projects={projects} />
       <ProcessTimelineSection />
       <WhyUsSection />
       <TestimonialsSection />
-      <FaqSection />
-      <LeadFormSection />
+      <FaqSection contact={contact} />
+      <LeadFormSection services={services} contact={contact} source="Home Page Form" />
     </>
   );
 }

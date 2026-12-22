@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
+import { SafeProjectImage } from "@/components/ui/safe-project-image";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
-import { WORK_PROJECTS } from "@/data/work";
+import { getProjects } from "@/lib/cms-store";
 
-export function generateStaticParams() {
-  return WORK_PROJECTS.map((project) => ({ slug: project.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -18,7 +16,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = WORK_PROJECTS.find((p) => p.slug === slug);
+  const projects = await getProjects();
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
     title: `${project.title} — Case Study`,
@@ -33,11 +32,12 @@ export default async function WorkDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = WORK_PROJECTS.findIndex((p) => p.slug === slug);
+  const projects = await getProjects();
+  const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
 
-  const project = WORK_PROJECTS[index];
-  const nextProject = WORK_PROJECTS[(index + 1) % WORK_PROJECTS.length];
+  const project = projects[index];
+  const nextProject = projects.length > 1 ? projects[(index + 1) % projects.length] : null;
   const allScreens = [
     project.primaryImage,
     project.secondaryImage,
@@ -52,7 +52,7 @@ export default async function WorkDetailPage({
         description={project.summary}
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Work", href: "/work" },
+          { label: "Our Works", href: "/work" },
           { label: project.title },
         ]}
       >
@@ -62,6 +62,14 @@ export default async function WorkDetailPage({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
+        {project.liveUrl && (
+          <Button asChild size="lg" variant="outlineDark">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              Visit Project
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </Button>
+        )}
         <Button asChild size="lg" variant="outlineDark">
           <Link href="/work">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -70,17 +78,16 @@ export default async function WorkDetailPage({
         </Button>
       </PageHero>
 
-      {/* Multi-Screen Real Device Gallery */}
       <section className={`border-b border-[#E4E7F0] bg-gradient-to-br py-16 sm:py-20 ${project.surfaceTint}`}>
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Reveal>
             <p className="text-center text-[12px] font-semibold uppercase tracking-[0.14em] text-[#525B6F]">
-              Actual mobile screenshots from the Sas It Technology portfolio
+              Project screen showcase
             </p>
-            <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {allScreens.map((screen, i) => (
                 <div
-                  key={screen.src}
+                  key={`${screen.src}-${i}`}
                   className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[28px] border-[7px] border-[#0B102D] bg-[#0B102D] shadow-[0_26px_60px_-24px_rgba(7,15,36,0.45)]"
                 >
                   <div
@@ -88,7 +95,7 @@ export default async function WorkDetailPage({
                     className="mx-auto mb-1.5 mt-1.5 h-1.5 w-14 rounded-full bg-white/18"
                   />
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-white">
-                    <Image
+                    <SafeProjectImage
                       src={screen.src}
                       alt={screen.alt}
                       width={screen.width}
@@ -105,7 +112,6 @@ export default async function WorkDetailPage({
         </div>
       </section>
 
-      {/* Challenge, Solution & Deliverables */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           {project.confirmNote && (
@@ -156,23 +162,24 @@ export default async function WorkDetailPage({
             </Reveal>
           </div>
 
-          {/* Next Project Navigation */}
-          <div className="mt-16 flex flex-col items-start justify-between gap-4 rounded-[24px] border border-[#E4E7F0] bg-[#F7F8FA] p-7 sm:flex-row sm:items-center sm:p-9">
-            <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#525B6F]">
-                Next Case Study
-              </p>
-              <p className="mt-1 font-heading text-2xl font-bold text-[#0B102D]">
-                {nextProject.title}
-              </p>
+          {nextProject && (
+            <div className="mt-16 flex flex-col items-start justify-between gap-4 rounded-[24px] border border-[#E4E7F0] bg-[#F7F8FA] p-7 sm:flex-row sm:items-center sm:p-9">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#525B6F]">
+                  Next Case Study
+                </p>
+                <p className="mt-1 font-heading text-2xl font-bold text-[#0B102D]">
+                  {nextProject.title}
+                </p>
+              </div>
+              <Button asChild size="lg" variant="violet">
+                <Link href={`/work/${nextProject.slug}`}>
+                  View Project
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
             </div>
-            <Button asChild size="lg" variant="violet">
-              <Link href={`/work/${nextProject.slug}`}>
-                View Project
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
+          )}
         </div>
       </section>
     </>

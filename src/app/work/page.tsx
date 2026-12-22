@@ -4,22 +4,27 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { SelectedWorkSection } from "@/components/home/selected-work";
 import { Button } from "@/components/ui/button";
+import { getProjects } from "@/lib/cms-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Selected Work & Portfolio",
+  title: "Our Works & Portfolio",
   description:
-    "Explore real client projects from Sas It Technology including My Sanjeevni, Prakritik Bharat (PBW), HeartKind Care Foundation, and GrowTek Media.",
+    "Explore client projects, websites, e-commerce builds, and case studies from Sas It Technology.",
   alternates: { canonical: "/work" },
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const projects = await getProjects();
+
   return (
     <>
       <PageHero
-        eyebrow="Portfolio"
-        title="Real websites built for real organizations."
-        description="Filter by category to inspect mobile-first builds from the Sas It Technology portfolio—displayed in crisp device frames without stretched screenshots."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Work" }]}
+        eyebrow="Our Works"
+        title="Real websites and solutions built for real organizations."
+        description="Filter by category to explore individual case-study pages managed directly from our portfolio panel."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Works" }]}
       >
         <Button asChild size="lg" variant="cta">
           <Link href="/contact">
@@ -29,7 +34,7 @@ export default function WorkPage() {
         </Button>
       </PageHero>
 
-      <SelectedWorkSection />
+      <SelectedWorkSection projects={projects} />
     </>
   );
 }
